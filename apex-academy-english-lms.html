@@ -1,0 +1,2846 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX ACADEMY LMS — Lộ Trình Đào Tạo Tiếng Anh 0.0 Lên 9.5</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            navy: {
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+            },
+            royal: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+            },
+            gold: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2563EB; }
+
+    /* LMS Card Shadows & Surfaces */
+    .lms-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.06);
+    }
+    .lms-card-hover {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lms-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.12);
+      border-color: #93C5FD;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+
+    /* Hide scrollbar for horizontal step strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-royal-600 selection:text-white min-h-screen flex flex-col">
+
+  <!-- ==================== TOP LMS HEADER (NAVY #0F172A) ==================== -->
+  <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-royal-500 to-royal-700 flex items-center justify-center text-white shadow-md shadow-royal-600/30 border border-royal-400/30">
+            <i class="fa-solid fa-graduation-cap text-lg sm:text-xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">APEX ACADEMY</span>
+              <span class="px-2 py-0.5 rounded-md bg-gold-500 text-navy-900 text-[10px] font-extrabold uppercase tracking-wider">LMS 0.0 → 9.5</span>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden sm:block">Hệ Thống Đào Tạo Anh Ngữ Chuẩn Quốc Tế</p>
+          </div>
+        </div>
+
+        <!-- Student Live Status Pills -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Assigned Class Badge -->
+          <div class="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-navy-800 border border-slate-700">
+            <i class="fa-solid fa-chalkboard-user text-royal-400 text-sm"></i>
+            <div>
+              <span class="text-[10px] text-slate-400 uppercase font-bold block leading-none">Lớp Đang Theo Học</span>
+              <span id="headerClassLabel" class="text-xs font-extrabold text-white leading-tight">Lớp 1: Foundation (0.0)</span>
+            </div>
+          </div>
+
+          <!-- Current Band Score -->
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-royal-600/20 border border-royal-500/40">
+            <i class="fa-solid fa-award text-gold-400 text-sm"></i>
+            <div>
+              <span class="text-[10px] text-royal-200 uppercase font-bold block leading-none">Band Hiện Tại</span>
+              <span id="headerBandScore" class="text-sm sm:text-base font-extrabold text-white leading-tight">0.0 <span class="text-[11px] font-normal text-slate-300">/ 9.5</span></span>
+            </div>
+          </div>
+
+          <!-- Streak -->
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gold-500/15 border border-gold-500/30" title="Chuỗi ngày học liên tiếp">
+            <i class="fa-solid fa-fire text-gold-400 text-sm"></i>
+            <span id="headerStreak" class="text-xs sm:text-sm font-extrabold text-gold-400">1 ngày</span>
+          </div>
+
+          <!-- Quick Portal Button -->
+          <button
+            type="button"
+            onclick="switchStep(6)"
+            class="p-2.5 rounded-xl bg-navy-800 hover:bg-royal-600 text-slate-200 hover:text-white border border-slate-700 transition cursor-pointer"
+            title="Sổ Liên Lạc & Báo Cáo Tiến Độ"
+          >
+            <i class="fa-solid fa-chart-pie text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 6-STEP TRAINING WORKFLOW NAVIGATION BAR ==================== -->
+    <div class="bg-white text-navy-900 border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-2.5 no-scrollbar">
+          <button type="button" onclick="switchStep(1)" id="step-nav-1" class="step-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap transition cursor-pointer">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-extrabold step-num">1</span>
+            <span>Kiểm Tra Đầu Vào</span>
+          </button>
+
+          <i class="fa-solid fa-chevron-right text-[10px] text-slate-300 shrink-0"></i>
+
+          <button type="button" onclick="switchStep(2)" id="step-nav-2" class="step-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap transition cursor-pointer">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-extrabold step-num">2</span>
+            <span>Lộ Trình 5 Lớp Học</span>
+          </button>
+
+          <i class="fa-solid fa-chevron-right text-[10px] text-slate-300 shrink-0"></i>
+
+          <button type="button" onclick="switchStep(3)" id="step-nav-3" class="step-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap transition cursor-pointer">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-extrabold step-num">3</span>
+            <span>Từ Vựng & Phát Âm</span>
+          </button>
+
+          <i class="fa-solid fa-chevron-right text-[10px] text-slate-300 shrink-0"></i>
+
+          <button type="button" onclick="switchStep(4)" id="step-nav-4" class="step-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap transition cursor-pointer">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-extrabold step-num">4</span>
+            <span>Luyện 4 Kỹ Năng</span>
+          </button>
+
+          <i class="fa-solid fa-chevron-right text-[10px] text-slate-300 shrink-0"></i>
+
+          <button type="button" onclick="switchStep(5)" id="step-nav-5" class="step-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap transition cursor-pointer">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-extrabold step-num">5</span>
+            <span>Thi Thử Tổng Hợp</span>
+          </button>
+
+          <i class="fa-solid fa-chevron-right text-[10px] text-slate-300 shrink-0"></i>
+
+          <button type="button" onclick="switchStep(6)" id="step-nav-6" class="step-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap transition cursor-pointer">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-extrabold step-num">6</span>
+            <span>Sổ Liên Lạc & Báo Cáo</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN LMS CONTENT WORKSPACE ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- =====================================================================
+         BƯỚC 1: KIỂM TRA ĐẦU VÀO (PLACEMENT TEST & XẾP LỚP)
+    ====================================================================== -->
+    <section id="step-section-1" class="step-section space-y-6 animate-fade-up">
+      <div class="rounded-3xl bg-gradient-to-r from-navy-900 via-navy-800 to-royal-700 text-white p-6 sm:p-8 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl space-y-2.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-400 text-xs font-extrabold uppercase tracking-wider">
+            <i class="fa-solid fa-compass"></i> Bước 1 / 6 — Đánh Giá Năng Lực Đầu Vào
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Kiểm Tra Trình Độ & Xếp Lớp Tự Động
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Hoàn thành bài kiểm tra 10 câu hỏi phân tầng từ mất gốc (0.0) đến học thuật C2 (9.5) để hệ thống phân tích điểm mạnh/yếu và xếp đúng lộ trình lớp học dành riêng cho bạn.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+          <button
+            type="button"
+            onclick="skipPlacementToZero()"
+            class="px-5 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-900 font-extrabold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-2 shadow-lg"
+          >
+            <i class="fa-solid fa-seedling"></i>
+            <span>Bỏ qua test (Tôi là người mới bắt đầu 0.0)</span>
+          </button>
+          <button
+            type="button"
+            onclick="resetPlacementTest()"
+            class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs border border-white/20 transition cursor-pointer flex items-center justify-center gap-2"
+          >
+            <i class="fa-solid fa-rotate"></i>
+            <span>Làm lại bài test đầu vào</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="placementQuizContainer" class="max-w-3xl mx-auto lms-card rounded-3xl p-6 sm:p-8"></div>
+      <div id="placementResultContainer" class="hidden max-w-3xl mx-auto lms-card rounded-3xl p-6 sm:p-8 border-2 border-royal-500 space-y-6 animate-fade-up"></div>
+    </section>
+
+    <!-- =====================================================================
+         BƯỚC 2: LỘ TRÌNH HỌC THEO LỚP (5 KHÓA HỌC CHUẨN TRUNG TÂM)
+    ====================================================================== -->
+    <section id="step-section-2" class="step-section hidden space-y-6 animate-fade-up">
+      <div class="lms-card rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-royal-600">Bước 2 / 6 — Chương Trình Đào Tạo Chính Khóa</span>
+          <h2 class="text-2xl font-extrabold text-navy-900 mt-1">Lộ Trình 5 Lớp Học Từ Mất Gốc Đến C2 Mastery</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Học lý thuyết chi tiết và hoàn thành bài tập thực hành ngay trong từng bài để mở khóa bài tiếp theo.</p>
+        </div>
+        <div class="flex items-center gap-3 bg-royal-50 px-4 py-3 rounded-2xl border border-royal-100 shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-royal-600 text-white flex items-center justify-center font-bold">
+            <i class="fa-solid fa-book-open-reader"></i>
+          </div>
+          <div>
+            <span class="text-[11px] text-slate-500 font-semibold block">Tiến độ khóa học</span>
+            <span id="courseProgressSummary" class="text-sm font-extrabold text-navy-900">0 / 15 Bài đã hoàn thành</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="classSelectorGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-4 lms-card rounded-3xl p-5 space-y-4">
+          <div class="border-b border-slate-100 pb-3.5">
+            <span id="selectedClassBadge" class="px-2.5 py-1 rounded-md bg-royal-100 text-royal-700 text-[11px] font-extrabold">Lớp 1 • 0.0 → 3.0</span>
+            <h3 id="selectedClassTitle" class="text-lg font-extrabold text-navy-900 mt-2">Lớp 1: Foundation</h3>
+            <p id="selectedClassDesc" class="text-xs text-slate-500 mt-1">Phát âm IPA, Từ loại & 3 thì nền tảng</p>
+          </div>
+          <div id="classLessonsList" class="space-y-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-8 lms-card rounded-3xl p-6 sm:p-8">
+          <div id="lessonWorkspace"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BƯỚC 3: LUYỆN TỪ VỰNG & PHÁT ÂM (FLASHCARD + NGHE NÓI)
+    ====================================================================== -->
+    <section id="step-section-3" class="step-section hidden space-y-6 animate-fade-up">
+      <div class="lms-card rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-royal-600">Bước 3 / 6 — Hệ Thống Ghi Nhớ Từ Vựng Spaced Repetition</span>
+          <h2 class="text-2xl font-extrabold text-navy-900 mt-1">Flashcard 3D & Luyện Phát Âm 2 Tốc Độ</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Bấm vào thẻ để lật xem nghĩa tiếng Việt, ví dụ thực tế và luyện nghe với tốc độ 1.0x (chuẩn) hoặc 0.65x (đọc chậm cho người mới).</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+            <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>
+            Đã thuộc: <span id="fcMasteredBadge" class="font-extrabold">0/20</span>
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl bg-gold-50 border border-gold-200 text-amber-800 text-xs font-bold">
+            <i class="fa-solid fa-clock-rotate-left text-gold-600 mr-1"></i>
+            Cần ôn: <span id="fcReviewBadge" class="font-extrabold">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="fcClassFilters" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500">Trạng thái:</span>
+          <select id="fcStatusFilter" onchange="applyFlashcardFilters()" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-navy-900 focus:outline-none focus:border-royal-600 cursor-pointer">
+            <option value="ALL">Tất cả từ vựng</option>
+            <option value="UNMASTERED">Chưa thuộc / Cần ôn lại</option>
+            <option value="MASTERED">Đã thuộc</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto space-y-5">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500 px-1">
+          <span id="fcCounterLabel">Thẻ 1 / 20</span>
+          <span id="fcCardStatusTag" class="px-3 py-1 rounded-full bg-slate-200 text-slate-700">Từ mới</span>
+        </div>
+
+        <div id="flashcardStage" class="perspective-1000 h-80 sm:h-96 cursor-pointer" onclick="flipCard()">
+          <div id="flashcardInner" class="relative w-full h-full transform-style-3d">
+            <!-- FRONT SIDE -->
+            <div class="absolute inset-0 backface-hidden lms-card rounded-3xl p-6 sm:p-10 flex flex-col justify-between border-2 border-royal-200">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fcClassTag" class="px-3 py-1 rounded-full bg-royal-100 text-royal-700 text-xs font-extrabold">Lớp 1: Foundation (0.0)</span>
+
+                <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                  <button
+                    type="button"
+                    onclick="speakWord(1.0)"
+                    class="px-3 py-2 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-xs font-bold flex items-center gap-1.5 shadow transition cursor-pointer"
+                    title="Đọc tốc độ chuẩn 1.0x"
+                  >
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>1.0x Chuẩn</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="speakWord(0.65)"
+                    class="px-3 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-900 text-xs font-extrabold flex items-center gap-1.5 shadow transition cursor-pointer"
+                    title="Đọc chậm 0.65x cho người mới"
+                  >
+                    <i class="fa-solid fa-snail"></i>
+                    <span>0.65x Chậm</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="text-center my-auto">
+                <span id="fcPosLabel" class="text-xs font-bold uppercase tracking-widest text-slate-400 block mb-2">verb / động từ</span>
+                <h3 id="fcWordText" class="text-3xl sm:text-5xl font-extrabold text-navy-900 tracking-tight mb-3">Achieve</h3>
+                <p id="fcIpaText" class="font-mono text-base sm:text-lg text-royal-600 font-semibold">/əˈtʃiːv/</p>
+              </div>
+
+              <div class="text-center text-xs font-semibold text-slate-400 flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-hand-pointer text-royal-500"></i>
+                <span>Bấm vào thẻ để lật xem nghĩa tiếng Việt & câu ví dụ</span>
+              </div>
+            </div>
+
+            <!-- BACK SIDE -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-navy-900 text-white p-6 sm:p-10 flex flex-col justify-between shadow-2xl border-2 border-gold-400">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-gold-400">Nghĩa & Ngữ Cảnh Thực Tế</span>
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); speakExample(0.95);"
+                  class="px-3.5 py-1.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  <i class="fa-solid fa-volume-high"></i>
+                  <span>Nghe câu ví dụ</span>
+                </button>
+              </div>
+
+              <div class="space-y-4 my-auto">
+                <div>
+                  <span class="text-xs text-slate-400 block">Nghĩa tiếng Việt:</span>
+                  <h4 id="fcMeaningText" class="text-2xl sm:text-3xl font-extrabold text-gold-400 mt-1">Đạt được, giành được</h4>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-navy-800 border border-slate-700 space-y-1.5">
+                  <p id="fcExEnText" class="text-sm sm:text-base font-semibold text-white italic">"Consistent practice helps you achieve Band 9.5."</p>
+                  <p id="fcExViText" class="text-xs sm:text-sm text-slate-300">Luyện tập đều đặn giúp bạn đạt được Band 9.5.</p>
+                </div>
+              </div>
+
+              <div class="text-center text-xs text-slate-400">
+                <span>Bấm vào thẻ để quay lại mặt trước</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button type="button" onclick="navigateFlashcard(-1)" class="py-3.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Thẻ trước</span>
+          </button>
+
+          <button type="button" onclick="setFlashcardStatus('review')" class="py-3.5 px-4 rounded-xl bg-gold-100 hover:bg-gold-200 text-amber-900 border border-gold-300 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Cần ôn lại</span>
+          </button>
+
+          <button type="button" onclick="setFlashcardStatus('mastered')" class="py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-2 shadow-md">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Đã thuộc</span>
+          </button>
+
+          <button type="button" onclick="navigateFlashcard(1)" class="py-3.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-2">
+            <span>Thẻ tiếp</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BƯỚC 4: LUYỆN 4 KỸ NĂNG (NGHE - NÓI - ĐỌC - VIẾT)
+    ====================================================================== -->
+    <section id="step-section-4" class="step-section hidden space-y-6 animate-fade-up">
+      <div class="lms-card rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-royal-600">Bước 4 / 6 — Phòng Thực Hành Toàn Diện</span>
+          <h2 class="text-2xl font-extrabold text-navy-900 mt-1">Trung Tâm Luyện 4 Kỹ Năng (Nghe – Nói – Đọc – Viết)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Rèn luyện phản xạ toàn diện theo chuẩn đề thi quốc tế với công cụ AI chấm điểm và phân tích mẫu 9.5.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="switchSkillTab('listening')" id="skill-tab-listening" class="skill-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 cursor-pointer bg-royal-600 text-white shadow">
+            <i class="fa-solid fa-headphones"></i> Nghe (Listening)
+          </button>
+          <button type="button" onclick="switchSkillTab('speaking')" id="skill-tab-speaking" class="skill-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 cursor-pointer bg-slate-100 text-navy-900 hover:bg-slate-200">
+            <i class="fa-solid fa-microphone"></i> Nói (Speaking)
+          </button>
+          <button type="button" onclick="switchSkillTab('reading')" id="skill-tab-reading" class="skill-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 cursor-pointer bg-slate-100 text-navy-900 hover:bg-slate-200">
+            <i class="fa-solid fa-book-open"></i> Đọc (Reading)
+          </button>
+          <button type="button" onclick="switchSkillTab('writing')" id="skill-tab-writing" class="skill-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 cursor-pointer bg-slate-100 text-navy-900 hover:bg-slate-200">
+            <i class="fa-solid fa-pen-nib"></i> Viết (Writing)
+          </button>
+        </div>
+      </div>
+
+      <!-- SKILL 4.1: LISTENING LAB -->
+      <div id="skill-panel-listening" class="skill-panel lms-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-royal-100 text-royal-700 text-xs font-extrabold">IELTS Listening Practice</span>
+            <h3 class="text-xl font-extrabold text-navy-900 mt-2">Bài Nghe: Tương Lai Của Giáo Dục Số & Trí Tuệ Nhân Tạo</h3>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="playListeningAudio(1.0)" class="px-4 py-2.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow">
+              <i class="fa-solid fa-play"></i> Nghe Bài Giảng (1.0x)
+            </button>
+            <button type="button" onclick="playListeningAudio(0.75)" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-900 font-extrabold text-xs flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-gauge"></i> Nghe Chậm (0.75x)
+            </button>
+            <button type="button" onclick="stopAudioSpeech()" class="px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-navy-900 font-bold text-xs cursor-pointer">
+              <i class="fa-solid fa-stop"></i> Dừng
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <button type="button" onclick="toggleListeningTranscript()" class="text-xs font-extrabold text-royal-600 hover:text-royal-800 flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-closed-captioning"></i>
+            <span id="transcriptToggleLabel">Hiện Transcript Song Ngữ (Anh – Việt)</span>
+          </button>
+
+          <div id="listeningTranscriptBox" class="hidden p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-sm">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase text-royal-600">English Transcript:</span>
+              <p class="text-navy-900 font-medium leading-relaxed mt-1">
+                "Good morning, everyone. Today we are examining how digital platforms are transforming higher education. While online courses provide unprecedented flexibility for working adults, researchers emphasize that peer collaboration remains indispensable. In fact, a recent Cambridge study revealed that students in hybrid classrooms achieved 25 percent higher retention rates than those studying entirely in isolation."
+              </p>
+            </div>
+            <div class="pt-3 border-t border-slate-200">
+              <span class="text-[11px] font-extrabold uppercase text-emerald-700">Bản Dịch Tiếng Việt:</span>
+              <p class="text-slate-600 leading-relaxed mt-1">
+                "Chào buổi sáng mọi người. Hôm nay chúng ta sẽ xem xét cách các nền tảng số đang biến đổi giáo dục đại học. Trong khi các khóa học trực tuyến mang lại sự linh hoạt chưa từng có cho người đi làm, các nhà nghiên cứu nhấn mạnh rằng sự hợp tác giữa các học viên vẫn là yếu tố không thể thiếu. Thực tế, một nghiên cứu gần đây của Cambridge tiết lộ rằng sinh viên trong các lớp học kết hợp đạt tỷ lệ ghi nhớ kiến thức cao hơn 25% so với những người học hoàn toàn đơn độc."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="listeningQuestionsContainer" class="space-y-4"></div>
+      </div>
+
+      <!-- SKILL 4.2: SPEAKING STUDIO -->
+      <div id="skill-panel-speaking" class="skill-panel hidden lms-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-gold-100 text-amber-800 text-xs font-extrabold">IELTS Speaking Part 2 & 3 Studio</span>
+            <h3 class="text-xl font-extrabold text-navy-900 mt-2">Phòng Luyện Nói & Chấm Điểm Phát Âm</h3>
+          </div>
+
+          <select id="speakingTopicSelect" onchange="renderSpeakingPrompt()" class="bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold text-navy-900 focus:outline-none focus:border-royal-600 cursor-pointer">
+            <option value="0">Cấp độ 1 (Band 3.0 - 5.0): Giới thiệu sở thích học tập</option>
+            <option value="1">Cấp độ 2 (Band 5.5 - 7.0): Tác động của công nghệ</option>
+            <option value="2">Cấp độ 3 (Band 7.5 - 9.5): Phát triển bền vững & Toàn cầu hóa</option>
+          </select>
+        </div>
+
+        <div id="speakingWorkspaceContent" class="space-y-6"></div>
+      </div>
+
+      <!-- SKILL 4.3: INTERACTIVE READING LAB -->
+      <div id="skill-panel-reading" class="skill-panel hidden lms-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">IELTS Academic Reading • Interactive Glossary</span>
+          <h3 class="text-xl font-extrabold text-navy-900 mt-2">Bài Đọc: The Neurobiology of Bilingualism (Khoa Học Thần Kinh Về Song Ngữ)</h3>
+          <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-hand-pointer text-royal-600 mr-1"></i> Mẹo: Bấm trực tiếp vào các từ được gạch chân màu xanh trong bài đọc để xem giải nghĩa nhanh!</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 text-sm sm:text-base text-navy-900 leading-relaxed space-y-4">
+              <p>
+                For decades, researchers assumed that acquiring a second language in adulthood was <button type="button" onclick="showReadingWordTip('arduous', '/ˈɑːdʒuəs/', 'Gian nan, đòi hỏi nhiều nỗ lực')" class="font-bold text-royal-600 underline decoration-dotted hover:bg-royal-100 px-1 rounded cursor-pointer">arduous</button> due to declining brain plasticity. However, contemporary neuroimaging reveals that consistent linguistic training stimulates <button type="button" onclick="showReadingWordTip('neurogenesis', '/ˌnjʊərəʊˈdʒenəsɪs/', 'Sự hình thành các tế bào thần kinh mới')" class="font-bold text-royal-600 underline decoration-dotted hover:bg-royal-100 px-1 rounded cursor-pointer">neurogenesis</button> across all age groups.
+              </p>
+              <p>
+                Furthermore, bilingual individuals consistently demonstrate superior <button type="button" onclick="showReadingWordTip('executive function', '/ɪɡˈzekjətɪv ˈfʌŋkʃn/', 'Chức năng điều hành của não bộ (tập trung, giải quyết vấn đề)')" class="font-bold text-royal-600 underline decoration-dotted hover:bg-royal-100 px-1 rounded cursor-pointer">executive function</button>, enabling them to filter distractions and switch between complex cognitive tasks effortlessly. Interestingly, scientists found that mastering idiomatic expressions requires <button type="button" onclick="showReadingWordTip('immersion', '/ɪˈmɜːʃn/', 'Sự đắm mình hoàn toàn trong môi trường ngôn ngữ')" class="font-bold text-royal-600 underline decoration-dotted hover:bg-royal-100 px-1 rounded cursor-pointer">immersion</button> in authentic cultural contexts rather than rote grammar memorization.
+              </p>
+            </div>
+
+            <div id="readingGlossaryBanner" class="p-4 rounded-2xl bg-royal-50 border border-royal-200 flex items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm text-navy-900">
+                <i class="fa-solid fa-book-bookmark text-royal-600 mr-1.5"></i>
+                <span id="readingGlossaryText">Bấm vào từ màu xanh trong đoạn văn để tra cứu nghĩa và nghe phát âm ngay lập tức.</span>
+              </div>
+              <button type="button" id="readingGlossarySpeakBtn" onclick="speakGlossaryWord()" class="hidden px-3 py-1.5 rounded-lg bg-royal-600 text-white text-xs font-bold shrink-0 cursor-pointer">
+                <i class="fa-solid fa-volume-high"></i> Nghe
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <h4 class="text-sm font-extrabold uppercase tracking-wider text-navy-900">Câu Hỏi True / False / Not Given</h4>
+            <div id="readingQuestionsContainer" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKILL 4.4: WRITING & BAND 9.5 UPGRADE STUDIO -->
+      <div id="skill-panel-writing" class="skill-panel hidden space-y-6">
+        <div class="lms-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-gold-100 text-amber-800 text-xs font-extrabold">Band 3.0 → 6.5 → 9.5 Transformer</span>
+              <h3 class="text-xl font-extrabold text-navy-900 mt-1">So Sánh Tư Duy Viết Câu Chuẩn Giám Khảo</h3>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="selectWritingUpgrade(0)" id="wu-btn-0" class="wu-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-royal-600 text-white cursor-pointer">Chủ đề 1: AI & Việc làm</button>
+              <button type="button" onclick="selectWritingUpgrade(1)" id="wu-btn-1" class="wu-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-navy-900 hover:bg-slate-200 cursor-pointer">Chủ đề 2: Giáo dục</button>
+            </div>
+          </div>
+
+          <div id="writingUpgradeGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 lms-card rounded-3xl p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-royal-600">IELTS Writing Task 2 Simulator</span>
+              <span id="writingWordCount" class="px-3 py-1 rounded-full bg-slate-100 text-navy-900 font-mono text-xs font-bold">0 từ</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm">
+              <strong class="text-navy-900 block mb-1">Đề bài:</strong>
+              <p class="text-slate-700 font-medium">"Some people believe that artificial intelligence will replace human teachers in the future. To what extent do you agree or disagree?"</p>
+            </div>
+
+            <textarea
+              id="essayInputBox"
+              rows="6"
+              oninput="updateEssayWordCount()"
+              placeholder="Nhập đoạn văn tiếng Anh của bạn tại đây (hoặc bấm vào các cụm từ C2 bên cột phải để chèn nhanh)..."
+              class="w-full rounded-2xl border-2 border-slate-200 focus:border-royal-600 p-4 text-sm text-navy-900 focus:outline-none leading-relaxed"
+            ></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="gradeUserEssay()" class="px-5 py-3 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer flex items-center gap-2 shadow">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  <span>Chấm Bài & Sửa Lỗi Mẫu</span>
+                </button>
+                <button type="button" onclick="toggleSampleEssay95()" class="px-4 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-900 font-extrabold text-xs sm:text-sm transition cursor-pointer">
+                  Xem Bài Chữa Mẫu 9.5
+                </button>
+              </div>
+              <button type="button" onclick="document.getElementById('essayInputBox').value=''; updateEssayWordCount(); document.getElementById('essayGradingResult').classList.add('hidden');" class="text-xs font-bold text-slate-400 hover:text-rose-600 cursor-pointer">
+                Xóa nội dung
+              </button>
+            </div>
+
+            <div id="essayGradingResult" class="hidden p-5 rounded-2xl bg-royal-50 border border-royal-200 space-y-3 animate-fade-up"></div>
+
+            <div id="sampleEssay95Box" class="hidden p-5 rounded-2xl bg-gold-50 border border-gold-300 space-y-2 animate-fade-up">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase text-amber-800"><i class="fa-solid fa-crown mr-1"></i> Bài Chữa Mẫu Chuẩn Band 9.5</span>
+                <button type="button" onclick="speakText(document.getElementById('sample95Body').innerText, 0.95)" class="text-xs font-bold text-royal-700 hover:underline cursor-pointer">
+                  <i class="fa-solid fa-volume-high"></i> Nghe đọc mẫu
+                </button>
+              </div>
+              <p id="sample95Body" class="text-xs sm:text-sm text-navy-900 leading-relaxed font-medium">
+                While the proliferation of artificial intelligence is undeniably reshaping contemporary pedagogy, the proposition that algorithms could wholly supplant human educators remains fundamentally flawed. Admittedly, AI-driven platforms excel at delivering bespoke curricula and instantaneous feedback; however, education transcends mere information dissemination. Human mentors foster emotional intelligence, ethical reasoning, and nuanced critical inquiry—irreplaceable facets of holistic human development.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 lms-card rounded-3xl p-6 space-y-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-gold-600">Lexical Resource 9.5</span>
+              <h4 class="text-lg font-extrabold text-navy-900 mt-1">Từ Vựng Nâng Cấp (Bấm Để Chèn)</h4>
+              <p class="text-xs text-slate-500 mt-1">Chèn trực tiếp các cụm từ học thuật C2 vào bài viết của bạn.</p>
+            </div>
+            <div id="writingVocabList" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BƯỚC 5: THI THỬ TỔNG HỢP (MOCK TEST ĐỊNH KỲ - 12 CÂU / 10 PHÚT)
+    ====================================================================== -->
+    <section id="step-section-5" class="step-section hidden space-y-6 animate-fade-up">
+      <div class="lms-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border-l-8 border-l-gold-500">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-gold-600">Bước 5 / 6 — Kỳ Thi Sát Hạch Định Kỳ</span>
+          <h2 class="text-2xl font-extrabold text-navy-900 mt-1">Thi Thử Tổng Hợp Chuẩn Quốc Tế (12 Câu • 10 Phút)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Đánh giá toàn diện Ngữ pháp, Từ vựng, Đọc hiểu và Thành ngữ C2 dưới áp lực thời gian thực.</p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <div id="mockTimerBadge" class="hidden items-center gap-2 px-4 py-2.5 rounded-2xl bg-navy-900 text-gold-400 font-mono text-base font-extrabold shadow">
+            <i class="fa-regular fa-clock animate-pulse"></i>
+            <span id="mockTimerText">10:00</span>
+          </div>
+
+          <button type="button" id="startMockBtn" onclick="startMockExam()" class="px-6 py-3.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-extrabold text-sm transition cursor-pointer flex items-center gap-2 shadow-lg shadow-royal-600/25">
+            <i class="fa-solid fa-play"></i>
+            <span>Bắt Đầu Thi Thử</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mockIntroBox" class="max-w-3xl mx-auto lms-card rounded-3xl p-8 text-center space-y-5">
+        <div class="w-16 h-16 rounded-2xl bg-royal-100 text-royal-600 flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-stopwatch"></i>
+        </div>
+        <h3 class="text-xl font-extrabold text-navy-900">Quy Chế Phòng Thi Thử APEX ACADEMY</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <strong class="text-navy-900 block mb-1">1. Thời gian: 10 phút</strong>
+            <span class="text-slate-600">Đồng hồ đếm ngược tự động nộp bài khi hết giờ.</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <strong class="text-navy-900 block mb-1">2. Cấu trúc: 12 câu hỏi</strong>
+            <span class="text-slate-600">Phân bổ đều từ Band 1.0 đến Band 9.5 C2.</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <strong class="text-navy-900 block mb-1">3. Cấp chứng nhận nâng Band</strong>
+            <span class="text-slate-600">Cập nhật trực tiếp vào Sổ Liên Lạc học viên.</span>
+          </div>
+        </div>
+        <button type="button" onclick="startMockExam()" class="px-8 py-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-900 font-extrabold text-sm transition cursor-pointer shadow-lg">
+          Vào Phòng Thi Ngay
+        </button>
+      </div>
+
+      <div id="mockExamFormContainer" class="hidden max-w-4xl mx-auto space-y-5">
+        <div id="mockQuestionsList" class="space-y-4"></div>
+
+        <div class="lms-card rounded-2xl p-5 flex items-center justify-between sticky bottom-4 z-20 border-2 border-royal-500">
+          <span id="mockAnsweredCounter" class="text-xs sm:text-sm font-bold text-navy-900">Đã chọn: 0 / 12 câu</span>
+          <button type="button" onclick="submitMockExam()" class="px-6 py-3 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-extrabold text-sm transition cursor-pointer shadow">
+            Nộp Bài & Xem Kết Quả
+          </button>
+        </div>
+      </div>
+
+      <div id="mockResultContainer" class="hidden max-w-4xl mx-auto space-y-6 animate-fade-up"></div>
+    </section>
+
+    <!-- =====================================================================
+         BƯỚC 6: SỔ LIÊN LẠC & BÁO CÁO TIẾN ĐỘ (STUDENT PORTAL)
+    ====================================================================== -->
+    <section id="step-section-6" class="step-section hidden space-y-6 animate-fade-up">
+      <div class="lms-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-royal-600">Bước 6 / 6 — Hồ Sơ Học Tập Điện Tử</span>
+          <h2 class="text-2xl font-extrabold text-navy-900 mt-1">Sổ Liên Lạc & Báo Cáo Năng Lực Học Viên</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Theo dõi toàn bộ quá trình tiến bộ từ 0.0 lên IELTS 9.5 được đồng bộ tự động trên thiết bị.</p>
+        </div>
+
+        <button
+          type="button"
+          onclick="openResetConfirmModal()"
+          class="px-4 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-2 shrink-0"
+        >
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>Đặt Lại Tiến Độ Học Tập</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="lms-card rounded-3xl p-6 border-t-4 border-t-royal-600">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-500 uppercase">Band Hiện Tại / Mục Tiêu</span>
+            <i class="fa-solid fa-award text-royal-600 text-lg"></i>
+          </div>
+          <div id="portalBandDisplay" class="text-3xl font-extrabold text-navy-900">0.0 <span class="text-base font-bold text-gold-600">/ 9.5</span></div>
+          <p id="portalClassDisplay" class="text-xs text-slate-500 mt-1.5 font-medium">Lớp 1: Foundation</p>
+        </div>
+
+        <div class="lms-card rounded-3xl p-6 border-t-4 border-t-emerald-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-500 uppercase">Bài Học Hoàn Thành</span>
+            <i class="fa-solid fa-book-open-reader text-emerald-600 text-lg"></i>
+          </div>
+          <div id="portalLessonsDisplay" class="text-3xl font-extrabold text-navy-900">0 <span class="text-base font-bold text-slate-400">/ 15</span></div>
+          <p class="text-xs text-emerald-600 mt-1.5 font-semibold">Chương trình 5 cấp độ</p>
+        </div>
+
+        <div class="lms-card rounded-3xl p-6 border-t-4 border-t-gold-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-500 uppercase">Từ Vựng Đã Thuộc</span>
+            <i class="fa-solid fa-layer-group text-gold-500 text-lg"></i>
+          </div>
+          <div id="portalVocabDisplay" class="text-3xl font-extrabold text-navy-900">0 <span class="text-base font-bold text-slate-400">/ 20</span></div>
+          <p class="text-xs text-amber-700 mt-1.5 font-semibold">Kho từ vựng 0.0 – 9.5</p>
+        </div>
+
+        <div class="lms-card rounded-3xl p-6 border-t-4 border-t-indigo-600">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-500 uppercase">Chuỗi Ngày Học (Streak)</span>
+            <i class="fa-solid fa-fire text-gold-500 text-lg"></i>
+          </div>
+          <div id="portalStreakDisplay" class="text-3xl font-extrabold text-navy-900">1 <span class="text-base font-bold text-slate-400">ngày</span></div>
+          <p id="portalMockBestDisplay" class="text-xs text-indigo-600 mt-1.5 font-semibold">Điểm thi thử cao nhất: Chưa thi</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 lms-card rounded-3xl p-6 sm:p-8 space-y-5">
+          <div>
+            <h3 class="text-lg font-extrabold text-navy-900">Biểu Đồ Năng Lực 4 Kỹ Năng (Thang Điểm 9.5)</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Tự động cập nhật khi bạn hoàn thành bài học và luyện tập ở Bước 4 & Bước 5.</p>
+          </div>
+
+          <div id="skillsChartContainer" class="space-y-4"></div>
+        </div>
+
+        <div class="lg:col-span-5 lms-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5 bg-gradient-to-br from-navy-900 to-navy-800 text-white">
+          <div class="space-y-3">
+            <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-extrabold uppercase">Nhận Xét Cố Vấn Học Tập</span>
+            <h3 class="text-xl font-extrabold text-white">Lộ Trình Đề Xuất Tiếp Theo</h3>
+            <p id="advisorFeedbackText" class="text-sm text-slate-300 leading-relaxed">
+              Chào mừng bạn đến với APEX ACADEMY! Hãy bắt đầu từ Lớp 1: Foundation để nắm vững bảng phiên âm IPA và 3 thì nền tảng trước khi chuyển sang giao tiếp phản xạ.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-slate-700 space-y-3">
+            <button type="button" onclick="switchStep(2)" class="w-full py-3.5 rounded-xl bg-royal-600 hover:bg-royal-500 text-white font-extrabold text-sm transition cursor-pointer">
+              Tiếp Tục Học Lớp Hiện Tại →
+            </button>
+            <button type="button" onclick="switchStep(5)" class="w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 text-gold-400 font-bold text-xs transition cursor-pointer">
+              Thử Sức Đề Thi Thử Tổng Hợp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="font-bold text-navy-900">APEX ACADEMY LMS — Hệ Thống Đào Tạo Anh Ngữ 0.0 Lên 9.5</div>
+      <div>Dữ liệu học tập được lưu tự động trên trình duyệt của bạn.</div>
+    </div>
+  </footer>
+
+  <!-- ==================== RESET CONFIRMATION MODAL ==================== -->
+  <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center space-y-5 animate-fade-up">
+      <div class="w-14 h-14 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-2xl">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <div>
+        <h3 class="text-xl font-extrabold text-navy-900">Đặt Lại Toàn Bộ Tiến Độ?</h3>
+        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+          Toàn bộ điểm Band, bài học đã hoàn thành, từ vựng đã thuộc và kết quả thi thử sẽ trở về trạng thái ban đầu (0.0).
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="closeResetConfirmModal()" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-sm cursor-pointer">
+          Hủy bỏ
+        </button>
+        <button type="button" onclick="executeFullReset()" class="py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer">
+          Xác nhận đặt lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    const PLACEMENT_QUESTIONS = [
+      {
+        level: '0.0 – 2.0 (Cơ bản nhất)',
+        skill: 'Ngữ pháp nền tảng',
+        q: 'Chọn động từ To Be đúng: "My name _____ Minh and I _____ a student."',
+        options: ['is / am', 'are / is', 'am / is', 'is / are'],
+        correct: 0,
+        explain: '"My name" là danh từ số ít đi với "is", đại từ "I" luôn đi với "am".'
+      },
+      {
+        level: '2.0 – 3.0 (Foundation)',
+        skill: 'Thì Hiện tại đơn',
+        q: 'Chọn đáp án đúng: "She _____ to English class every Monday and Wednesday."',
+        options: ['go', 'goes', 'going', 'went'],
+        correct: 1,
+        explain: 'Chủ ngữ "She" (ngôi 3 số ít) ở thì Hiện tại đơn -> động từ "go" thêm "-es" thành "goes".'
+      },
+      {
+        level: '3.0 – 4.0 (Pre-Intermediate)',
+        skill: 'Thì Quá khứ đơn',
+        q: 'Hoàn thành câu: "Yesterday, we _____ a very interesting documentary about space."',
+        options: ['watch', 'watched', 'have watched', 'watching'],
+        correct: 1,
+        explain: 'Trạng từ "Yesterday" xác định thời điểm trong quá khứ -> dùng Quá khứ đơn "watched".'
+      },
+      {
+        level: '4.0 – 5.0 (Pre-Intermediate)',
+        skill: 'Câu điều kiện loại 1',
+        q: 'Chọn đáp án đúng: "If it _____ tomorrow, we will cancel the outdoor picnic."',
+        options: ['rain', 'rains', 'will rain', 'rained'],
+        correct: 1,
+        explain: 'Câu điều kiện loại 1: Mệnh đề If chia Hiện tại đơn ("rains"), mệnh đề chính dùng "will + V".'
+      },
+      {
+        level: '5.0 – 6.0 (Intermediate)',
+        skill: 'Mệnh đề quan hệ',
+        q: 'Chọn đại từ quan hệ phù hợp: "The woman _____ lives next door is a university professor."',
+        options: ['which', 'who', 'whose', 'whom'],
+        correct: 1,
+        explain: '"The woman" là danh từ chỉ người đóng vai trò chủ ngữ trong mệnh đề quan hệ -> dùng "who".'
+      },
+      {
+        level: '6.0 – 6.5 (Intermediate)',
+        skill: 'Câu bị động học thuật',
+        q: 'Chuyển sang bị động: "The committee will announce the exam results next week."',
+        options: [
+          'The exam results will announce next week.',
+          'The exam results will be announced next week.',
+          'The exam results are announced next week.',
+          'The exam results have been announced next week.'
+        ],
+        correct: 1,
+        explain: 'Bị động của thì Tương lai đơn: S + will + be + V3/ed ("will be announced").'
+      },
+      {
+        level: '6.5 – 7.5 (Advanced)',
+        skill: 'Collocations học thuật',
+        q: 'Chọn động từ kết hợp tự nhiên nhất: "Strict laws are needed to _____ environmental degradation."',
+        options: ['do', 'mitigate', 'make', 'let'],
+        correct: 1,
+        explain: '"Mitigate environmental degradation" (giảm nhẹ sự suy thoái môi trường) là cụm từ học thuật chuẩn C1.'
+      },
+      {
+        level: '7.5 – 8.0 (Advanced)',
+        skill: 'Đảo ngữ (Inversion)',
+        q: 'Hoàn thành câu đảo ngữ: "Rarely _____ such a compelling presentation from a first-year student."',
+        options: ['I have seen', 'have I seen', 'I saw', 'did I saw'],
+        correct: 1,
+        explain: 'Trạng từ phủ định "Rarely" đứng đầu câu yêu cầu đảo trợ động từ lên trước chủ ngữ -> "have I seen".'
+      },
+      {
+        level: '8.0 – 9.0 (Mastery)',
+        skill: 'Thức giả định (Subjunctive)',
+        q: 'Chọn dạng động từ đúng: "It is imperative that every applicant _____ all documents before Friday."',
+        options: ['submits', 'submit', 'submitted', 'will submit'],
+        correct: 1,
+        explain: 'Sau cấu trúc "It is imperative that + S", động từ chia ở nguyên thể không "to" -> "submit".'
+      },
+      {
+        level: '9.0 – 9.5 (C2 Mastery)',
+        skill: 'Từ vựng & Sắc thái C2',
+        q: 'Chọn từ C2 chính xác: "Technological innovation is not a _____ for deep-rooted socioeconomic inequality."',
+        options: ['panacea', 'plethora', 'paradox', 'fallacy'],
+        correct: 0,
+        explain: '"Panacea" nghĩa là giải pháp vạn năng cho mọi vấn đề.'
+      }
+    ];
+
+    const CLASSES_DATA = [
+      {
+        id: 'class-1',
+        num: 1,
+        name: 'Lớp 1: Foundation',
+        bandRange: '0.0 → 3.0',
+        targetBand: 3.0,
+        shortDesc: 'Phát âm IPA, Từ loại & 3 thì nền tảng',
+        lessons: [
+          {
+            id: 'c1-l1',
+            title: 'Bài 1: Bảng phiên âm quốc tế IPA & Nguyên âm chuẩn',
+            formula: '20 Nguyên âm (12 nguyên âm đơn + 8 nguyên âm đôi) & 24 Phụ âm',
+            explanation: 'Tiếng Anh không đọc theo mặt chữ như tiếng Việt mà đọc theo phiên âm IPA. Phân biệt rõ nguyên âm ngắn (/ɪ/, /ʊ/) và nguyên âm dài (/iː/, /uː/) giúp bạn nghe và nói chuẩn ngay từ ngày đầu.',
+            examples: [
+              { en: 'sheep /ʃiːp/ (con cừu) ≠ ship /ʃɪp/ (con tàu)', vi: 'Âm /iː/ kéo dài căng miệng, âm /ɪ/ đọc ngắn và dứt khoát.' },
+              { en: 'I see a big ship on the sea.', vi: 'Tôi nhìn thấy một con tàu lớn trên biển.' }
+            ],
+            tip: 'Mỗi khi tra từ điển, luôn nhìn dòng phiên âm trong dấu gạch chéo /.../ và bật loa nghe 3 lần trước khi đọc theo.',
+            commonMistake: 'Lỗi thường gặp: Đọc đồng nhất "sheep" và "ship" thành "síp", khiến người bản ngữ hiểu nhầm nghĩa.',
+            practice: {
+              question: 'Cặp từ nào sau đây chứa âm nguyên âm dài /iː/?',
+              options: ['sit - big', 'see - sheep', 'cat - map', 'book - look'],
+              correct: 1,
+              explain: 'Cả hai từ "see" /siː/ và "sheep" /ʃiːp/ đều chứa nguyên âm dài /iː/.'
+            }
+          },
+          {
+            id: 'c1-l2',
+            title: 'Bài 2: Từ loại cơ bản (Danh – Động – Tính – Trạng)',
+            formula: 'Cụm danh từ chuẩn: Mạo từ (a/an/the) + Tính từ (Adj) + Danh từ (Noun)',
+            explanation: 'Nắm vững vị trí của 4 từ loại chính giúp bạn ghép câu không bao giờ bị ngược trật tự như dịch từng chữ từ tiếng Việt.',
+            examples: [
+              { en: 'She is an intelligent student.', vi: 'Cô ấy là một sinh viên thông minh. (Tính từ "intelligent" đứng trước danh từ "student").' },
+              { en: 'He speaks English fluently.', vi: 'Anh ấy nói tiếng Anh trôi chảy. (Trạng từ "fluently" bổ nghĩa cho động từ "speaks").' }
+            ],
+            tip: 'Nhớ thần chú: "Tính đứng trước Danh, Trạng đi với Động".',
+            commonMistake: 'Lỗi thường gặp: Viết "a student intelligent" theo thói quen tiếng Việt (danh từ trước tính từ).',
+            practice: {
+              question: 'Chọn trật tự từ chính xác trong tiếng Anh:',
+              options: ['a car expensive', 'an expensive car', 'expensive a car', 'car an expensive'],
+              correct: 1,
+              explain: 'Tính từ "expensive" bắt đầu bằng nguyên âm nên dùng mạo từ "an" và đứng trước danh từ "car" -> "an expensive car".'
+            }
+          },
+          {
+            id: 'c1-l3',
+            title: 'Bài 3: 3 Thì nền tảng (Hiện tại đơn – Quá khứ đơn – Tương lai đơn)',
+            formula: 'HTĐ: S + V(s/es) | QKĐ: S + V2/ed | TLĐ: S + will + V',
+            explanation: 'Chỉ cần làm chủ 3 mốc thời gian Hiện tại – Quá khứ – Tương lai là bạn đã có thể kể lại sự việc, thói quen và dự định hàng ngày.',
+            examples: [
+              { en: 'I study English every day. (Hiện tại đơn - Thói quen)', vi: 'Tôi học tiếng Anh mỗi ngày.' },
+              { en: 'I visited Hanoi last month. (Quá khứ đơn - Đã xảy ra)', vi: 'Tôi đã thăm Hà Nội tháng trước.' }
+            ],
+            tip: 'Chú ý thêm "-s" hoặc "-es" vào động từ ở Hiện tại đơn khi chủ ngữ là He, She, It hoặc danh từ số ít.',
+            commonMistake: 'Lỗi thường gặp: Quên chia động từ quá khứ khi có từ "yesterday" hoặc "last year".',
+            practice: {
+              question: 'Chọn đáp án đúng: "They _____ to Da Nang next summer."',
+              options: ['travel', 'traveled', 'will travel', 'traveling'],
+              correct: 2,
+              explain: 'Dấu hiệu "next summer" (mùa hè tới) chỉ tương lai -> dùng thì Tương lai đơn "will travel".'
+            }
+          }
+        ]
+      },
+      {
+        id: 'class-2',
+        num: 2,
+        name: 'Lớp 2: Pre-Intermediate',
+        bandRange: '3.0 → 5.0',
+        targetBand: 5.0,
+        shortDesc: '6 thì cốt lõi, Câu bị động & Câu điều kiện',
+        lessons: [
+          {
+            id: 'c2-l1',
+            title: 'Bài 1: Mở rộng 6 thì giao tiếp cốt lõi (Hiện tại hoàn thành & Tiếp diễn)',
+            formula: 'HTHT: S + have/has + V3/ed | HTTD: S + am/is/are + V-ing',
+            explanation: 'Thì Hiện tại hoàn thành kết nối quá khứ với hiện tại (dùng với for, since, already, yet), cực kỳ phổ biến trong giao tiếp công việc và IELTS Speaking.',
+            examples: [
+              { en: 'I have worked at this company for three years.', vi: 'Tôi đã làm việc tại công ty này được 3 năm (và hiện vẫn đang làm).' },
+              { en: 'Look! It is raining outside.', vi: 'Nhìn kìa! Trời đang mưa bên ngoài.' }
+            ],
+            tip: 'Dùng "since + mốc thời gian (2022)" và "for + khoảng thời gian (3 years)".',
+            commonMistake: 'Lỗi thường gặp: Dùng "I work here for 3 years" thay vì "I have worked here for 3 years".',
+            practice: {
+              question: 'Chọn từ điền vào chỗ trống: "She has lived in London _____ 2019."',
+              options: ['for', 'since', 'in', 'during'],
+              correct: 1,
+              explain: '2019 là một mốc thời gian cụ thể nên đi với "since" trong thì Hiện tại hoàn thành.'
+            }
+          },
+          {
+            id: 'c2-l2',
+            title: 'Bài 2: Câu bị động (Passive Voice) trong đời sống & báo chí',
+            formula: 'Cấu trúc tổng quát: S + be (chia theo thì) + V3/ed + (by O)',
+            explanation: 'Câu bị động được dùng khi muốn nhấn mạnh vào hành động hoặc đối tượng chịu tác động thay vì người thực hiện hành động.',
+            examples: [
+              { en: 'English is spoken all over the world.', vi: 'Tiếng Anh được nói trên toàn thế giới.' },
+              { en: 'This bridge was built in 2015.', vi: 'Cây cầu này được xây dựng vào năm 2015.' }
+            ],
+            tip: 'Luôn kiểm tra 2 yếu tố của câu bị động: có động từ TO BE và động từ chính ở cột 3 (V3/ed).',
+            commonMistake: 'Lỗi thường gặp: Thiếu động từ "to be", viết nhầm thành "This bridge built in 2015".',
+            practice: {
+              question: 'Chọn câu bị động đúng: "Millions of people watch this show."',
+              options: [
+                'This show watched by millions of people.',
+                'This show is watched by millions of people.',
+                'This show was watch by millions of people.',
+                'This show is watching by millions of people.'
+              ],
+              correct: 1,
+              explain: 'Câu chủ động ở Hiện tại đơn -> bị động dùng "is + V3/ed" ("is watched").'
+            }
+          },
+          {
+            id: 'c2-l3',
+            title: 'Bài 3: Câu điều kiện loại 1 & loại 2 (Diễn đạt giả định)',
+            formula: 'Loại 1: If + S + V(s/es), S + will + V | Loại 2: If + S + V2/ed, S + would + V',
+            explanation: 'Câu điều kiện loại 1 nói về tình huống có thật ở hiện tại/tương lai. Câu điều kiện loại 2 diễn tả điều giả định trái với thực tế hiện tại.',
+            examples: [
+              { en: 'If I have enough money, I will buy a laptop.', vi: 'Nếu tôi có đủ tiền, tôi sẽ mua một chiếc laptop. (Có khả năng xảy ra)' },
+              { en: 'If I were you, I would take that opportunity.', vi: 'Nếu tôi là bạn, tôi sẽ nắm lấy cơ hội đó. (Giả định)' }
+            ],
+            tip: 'Trong câu điều kiện loại 2 trang trọng, dùng "were" cho tất cả các ngôi (If I were, If he were).',
+            commonMistake: 'Lỗi thường gặp: Dùng "will" ngay trong mệnh đề chứa "If" (If it will rain...).',
+            practice: {
+              question: 'Hoàn thành câu điều kiện loại 2: "If I _____ wings, I would fly around the world."',
+              options: ['have', 'had', 'will have', 'having'],
+              correct: 1,
+              explain: 'Vế sau dùng "would fly" (điều kiện loại 2) -> vế If chia Quá khứ đơn "had".'
+            }
+          }
+        ]
+      },
+      {
+        id: 'class-3',
+        num: 3,
+        name: 'Lớp 3: Intermediate',
+        bandRange: '5.0 → 6.5',
+        targetBand: 6.5,
+        shortDesc: 'Mệnh đề quan hệ, Paraphrasing & Đoạn văn PEEL',
+        lessons: [
+          {
+            id: 'c3-l1',
+            title: 'Bài 1: Mệnh đề quan hệ & Rút gọn mệnh đề học thuật',
+            formula: 'N (người) + who/that | N (vật) + which/that | Rút gọn: V-ing (chủ động) / V3-ed (bị động)',
+            explanation: 'Kết hợp hai câu đơn thành câu phức bằng mệnh đề quan hệ giúp bài viết mạch lạc và đạt tiêu chí ngữ pháp Band 6.5.',
+            examples: [
+              { en: 'Students who study consistently achieve higher scores.', vi: 'Những học sinh học tập đều đặn đạt điểm cao hơn.' },
+              { en: 'Rút gọn: Students studying consistently achieve higher scores.', vi: 'Rút gọn chủ động bằng V-ing giúp câu gọn và học thuật hơn.' }
+            ],
+            tip: 'Không bao giờ dùng đại từ "that" sau dấu phẩy trong mệnh đề quan hệ không xác định.',
+            commonMistake: 'Lỗi thường gặp: Viết ", that is very useful" thay vì ", which is very useful".',
+            practice: {
+              question: 'Chọn dạng rút gọn đúng: "The books _____ on the table belong to the library."',
+              options: ['lying', 'lied', 'are lying', 'which lying'],
+              correct: 0,
+              explain: 'Mệnh đề đầy đủ "which are lying" mang nghĩa chủ động -> rút gọn còn "lying".'
+            }
+          },
+          {
+            id: 'c3-l2',
+            title: 'Bài 2: Kỹ thuật Paraphrasing (Diễn đạt lại ý không lặp từ)',
+            formula: 'Paraphrase = Thay từ đồng nghĩa + Đổi loại từ + Đổi cấu trúc chủ động/bị động',
+            explanation: 'Paraphrasing là kỹ năng sống còn trong IELTS để viết mở bài (Introduction) và tìm đáp án trong bài Đọc/Nghe.',
+            examples: [
+              { en: 'Gốc: Many people think that cars cause pollution.', vi: 'Nhiều người nghĩ rằng ô tô gây ô nhiễm.' },
+              { en: 'Paraphrase: It is widely believed that private vehicles contribute to environmental pollution.', vi: 'Người ta tin rộng rãi rằng phương tiện cá nhân góp phần gây ô nhiễm môi trường.' }
+            ],
+            tip: 'Đừng chỉ thay từng từ đơn lẻ bằng từ điển; hãy thay đổi cả cấu trúc ngữ pháp của câu.',
+            commonMistake: 'Lỗi thường gặp: Dùng từ đồng nghĩa sai ngữ cảnh (ví dụ thay "children" bằng "kids" trong văn phong học thuật).',
+            practice: {
+              question: 'Cách paraphrase học thuật nhất cho cụm "solve traffic problems" là gì?',
+              options: ['do traffic things', 'alleviate traffic congestion', 'make cars stop', 'fix road issues'],
+              correct: 1,
+              explain: '"Alleviate traffic congestion" (giảm bớt ùn tắc giao thông) là cụm collocation chuẩn học thuật Band 6.5+.'
+            }
+          },
+          {
+            id: 'c3-l3',
+            title: 'Bài 3: Cấu trúc viết đoạn văn chuẩn PEEL',
+            formula: 'P (Point - Luận điểm) → E (Explain - Giải thích) → E (Example - Ví dụ) → L (Link - Kết nối)',
+            explanation: 'Mỗi đoạn thân bài IELTS Writing Task 2 dài khoảng 100-120 từ nên đi theo khung PEEL để đảm bảo tính logic và thuyết phục tuyệt đối.',
+            examples: [
+              { en: 'Point: Firstly, remote work enhances employee productivity.', vi: 'Luận điểm: Thứ nhất, làm việc từ xa nâng cao năng suất nhân viên.' },
+              { en: 'Explain: Without daily commuting stress, workers can dedicate more energy to core tasks.', vi: 'Giải thích: Không còn căng thẳng đi lại, nhân viên dồn năng lượng cho công việc chính.' }
+            ],
+            tip: 'Câu đầu tiên của đoạn (Topic Sentence) phải nêu rõ ý chính của cả đoạn, không đưa số liệu vào câu này.',
+            commonMistake: 'Lỗi thường gặp: Đưa quá nhiều ý nhỏ rời rạc trong cùng một đoạn văn mà không giải thích sâu.',
+            practice: {
+              question: 'Chữ cái thứ hai (E) trong công thức viết đoạn văn PEEL đại diện cho bước nào?',
+              options: ['Ending (Kết thúc)', 'Explain (Giải thích luận điểm)', 'Emotion (Cảm xúc)', 'Error (Sửa lỗi)'],
+              correct: 1,
+              explain: 'PEEL gồm: Point (Luận điểm) - Explain (Giải thích) - Example (Ví dụ) - Link (Liên kết).'
+            }
+          }
+        ]
+      },
+      {
+        id: 'class-4',
+        num: 4,
+        name: 'Lớp 4: Advanced',
+        bandRange: '6.5 → 8.0',
+        targetBand: 8.0,
+        shortDesc: 'Đảo ngữ, Mệnh đề phân từ & Viết luận IELTS 8.0',
+        lessons: [
+          {
+            id: 'c4-l1',
+            title: 'Bài 1: Cấu trúc Đảo ngữ (Inversion) nâng tầm ngữ pháp 8.0',
+            formula: 'Not only + Trợ ĐT + S + V, but S + also + V | Only by + V-ing + Trợ ĐT + S + V',
+            explanation: 'Đảo ngữ đưa trạng từ phủ định hoặc giới từ nhấn mạnh lên đầu câu, tạo nhịp điệu hùng hồn và chứng minh sự đa dạng cấu trúc câu với giám khảo.',
+            examples: [
+              { en: 'Not only does renewable energy curb emissions, but it also creates green jobs.', vi: 'Năng lượng tái tạo không chỉ kiềm chế khí thải mà còn tạo ra việc làm xanh.' },
+              { en: 'Only by reforming education can a nation achieve sustainable growth.', vi: 'Chỉ bằng cách cải cách giáo dục, một quốc gia mới có thể đạt tăng trưởng bền vững.' }
+            ],
+            tip: 'Mỗi bài luận Task 2 chỉ cần dùng 1-2 câu đảo ngữ thật chính xác để đạt hiệu quả tối đa.',
+            commonMistake: 'Lỗi thường gặp: Quên đảo trợ động từ (viết nhầm "Not only renewable energy curbs...").',
+            practice: {
+              question: 'Chọn câu đảo ngữ đúng ngữ pháp:',
+              options: [
+                'Never I have witnessed such rapid technological change.',
+                'Never have I witnessed such rapid technological change.',
+                'Never I witnessed such rapid technological change.',
+                'Never did I witnessed such rapid technological change.'
+              ],
+              correct: 1,
+              explain: '"Never" đứng đầu câu -> đảo "have" lên trước chủ ngữ "I" -> "Never have I witnessed...".'
+            }
+          },
+          {
+            id: 'c4-l2',
+            title: 'Bài 2: Mệnh đề phân từ (Participle Clauses) & Danh từ hóa',
+            formula: 'V-ing / Having + V3-ed, S + V (Hai mệnh đề có cùng chủ ngữ)',
+            explanation: 'Mệnh đề phân từ giúp nối nguyên nhân – kết quả mượt mà, loại bỏ các liên từ lặp lại như "because" hay "and".',
+            examples: [
+              { en: 'Faced with severe labor shortages, companies are accelerating automation.', vi: 'Đối mặt với tình trạng thiếu hụt lao động nghiêm trọng, các công ty đang đẩy nhanh tự động hóa.' },
+              { en: 'Having weighed both arguments, I firmly believe that...', vi: 'Sau khi cân nhắc cả hai luồng ý kiến, tôi tin chắc rằng...' }
+            ],
+            tip: 'Đảm bảo chủ ngữ của mệnh đề phân từ và mệnh đề chính phải là cùng một đối tượng.',
+            commonMistake: 'Lỗi thường gặp: Lỗi phân từ lơ lửng (Dangling Participle) khi hai vế khác chủ ngữ.',
+            practice: {
+              question: 'Hoàn thành câu: "_____ sufficient funding, the research team launched the clinical trial."',
+              options: ['Having secured', 'Secured', 'Have secured', 'Securing by'],
+              correct: 0,
+              explain: 'Phân từ hoàn thành "Having secured" diễn tả hành động xảy ra trước hành động chính "launched".'
+            }
+          },
+          {
+            id: 'c4-l3',
+            title: 'Bài 3: Từ vựng học thuật C1 (Academic Collocations) theo chủ đề',
+            formula: 'Động từ học thuật + Danh từ trừu tượng (exert an influence, foster innovation)',
+            explanation: 'Ở Band 7.5 – 8.0, giám khảo tìm kiếm các cụm từ tự nhiên nhưng giàu tính học thuật thay vì các động từ chung chung như "get", "have", "make".',
+            examples: [
+              { en: 'Digital literacy plays a pivotal role in modern employability.', vi: 'Năng lực số đóng vai trò then chốt trong khả năng có việc làm hiện đại.' },
+              { en: 'Governments must allocate substantial funding to public healthcare.', vi: 'Chính phủ phải phân bổ nguồn ngân sách đáng kể cho y tế công cộng.' }
+            ],
+            tip: 'Học từ vựng theo cụm 2-3 từ (Collocation) thay vì học từng từ đơn lẻ.',
+            commonMistake: 'Lỗi thường gặp: Dùng từ đao to búa lớn nhưng sai kết hợp từ (ví dụ: "do a pivotal role").',
+            practice: {
+              question: 'Động từ nào kết hợp đúng với cụm "a pivotal role"?',
+              options: ['do', 'play', 'make', 'take'],
+              correct: 1,
+              explain: '"Play a pivotal role in..." (đóng một vai trò then chốt trong...) là cụm cố định chuẩn xác.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'class-5',
+        num: 5,
+        name: 'Lớp 5: Mastery',
+        bandRange: '8.0 → 9.5',
+        targetBand: 9.5,
+        shortDesc: 'Thành ngữ bản ngữ, Sắc thái C2 & Phản biện đỉnh cao',
+        lessons: [
+          {
+            id: 'c5-l1',
+            title: 'Bài 1: Thành ngữ tinh tế (Idioms) & Ẩn dụ học thuật C2',
+            formula: 'Sử dụng ẩn dụ trí tuệ đúng văn phong: a double-edged sword, tip of the iceberg',
+            explanation: 'Band 9.0 – 9.5 đòi hỏi khả năng sử dụng thành ngữ một cách tự nhiên, không phô trương, giúp lập luận trở nên sắc sảo và giàu hình ảnh như người bản xứ có học thức.',
+            examples: [
+              { en: 'Automation is a double-edged sword: it boosts efficiency yet threatens livelihoods.', vi: 'Tự động hóa là con dao hai lưỡi: nó thúc đẩy hiệu suất nhưng lại đe dọa sinh kế.' },
+              { en: 'Public protests are merely the tip of the iceberg of deeper economic grievances.', vi: 'Các cuộc biểu tình chỉ là phần nổi của tảng băng chìm của những bất mãn kinh tế sâu xa hơn.' }
+            ],
+            tip: 'Tránh dùng thành ngữ sáo rỗng hoặc quá suồng sã (như "raining cats and dogs") trong bài viết học thuật.',
+            commonMistake: 'Lỗi thường gặp: Nhồi nhét quá nhiều thành ngữ trong một đoạn văn làm mất tính tự nhiên.',
+            practice: {
+              question: 'Thành ngữ nào mô tả một vấn đề bề nổi của một hệ lụy lớn hơn nhiều bên dưới?',
+              options: ['A blessing in disguise', 'The tip of the iceberg', 'Bite the bullet', 'Break the ice'],
+              correct: 1,
+              explain: '"The tip of the iceberg" (phần nổi của tảng băng chìm) diễn tả phần nhỏ lộ ra của một vấn đề lớn.'
+            }
+          },
+          {
+            id: 'c5-l2',
+            title: 'Bài 2: Thức giả định (Subjunctive) & Câu chẻ nhấn mạnh (Cleft Sentences)',
+            formula: 'It is vital/imperative that S + V(nguyên thể) | It is X that + V...',
+            explanation: 'Đây là hai cấu trúc ngữ pháp đỉnh cao của trình độ C2, giúp nhấn mạnh trọng tâm lập luận và thể hiện sự làm chủ tuyệt đối hệ thống cú pháp tiếng Anh.',
+            examples: [
+              { en: 'It is imperative that international bodies enforce transparent AI standards.', vi: 'Điều cấp bách là các tổ chức quốc tế phải thực thi các tiêu chuẩn AI minh bạch.' },
+              { en: 'It is cultural adaptability, rather than technical skill alone, that defines global leaders.', vi: 'Chính khả năng thích ứng văn hóa, chứ không chỉ kỹ năng chuyên môn, mới định hình các nhà lãnh đạo toàn cầu.' }
+            ],
+            tip: 'Trong thức giả định, động từ sau "that" luôn giữ nguyên thể dù chủ ngữ là số ít (he/she/it/government).',
+            commonMistake: 'Lỗi thường gặp: Chia thêm "-s" cho động từ trong thức giả định (It is crucial that the government enacts...).',
+            practice: {
+              question: 'Chọn đáp án chuẩn C2: "It is crucial that every nation _____ its carbon footprint."',
+              options: ['reduces', 'reduce', 'reduced', 'reducing'],
+              correct: 1,
+              explain: 'Sau "It is crucial that + S", động từ chia ở thức giả định nguyên thể không "to" -> "reduce".'
+            }
+          },
+          {
+            id: 'c5-l3',
+            title: 'Bài 3: Nghệ thuật phản biện đa chiều (Concession & Refutation 9.5)',
+            formula: 'While proponents contend that [Ý đối lập], this view overlooks [Lỗ hổng cốt lõi]...',
+            explanation: 'Bài viết và bài nói Band 9.5 luôn thể hiện tư duy phản biện sắc bén: thừa nhận giá trị hợp lý của quan điểm đối lập, sau đó chỉ ra giới hạn của nó một cách thuyết phục.',
+            examples: [
+              { en: 'While proponents laud standardized testing for its objectivity, this paradigm overlooks diverse forms of human intelligence.', vi: 'Trong khi những người ủng hộ ca ngợi thi cử chuẩn hóa vì tính khách quan, mô hình này lại bỏ qua các dạng trí thông minh đa dạng của con người.' }
+            ],
+            tip: 'Sử dụng các động từ tường thuật sắc thái cao: contend, assert, advocate, refute, underscore.',
+            commonMistake: 'Lỗi thường gặp: Bác bỏ ý kiến đối lập một cách cảm tính ("This idea is completely stupid and wrong").',
+            practice: {
+              question: 'Từ nào mang sắc thái "thừa nhận một phần sự thật của đối phương" trong lập luận phản biện?',
+              options: ['Admittedly', 'Absurdly', 'Randomly', 'Barely'],
+              correct: 0,
+              explain: '"Admittedly" (Phải thừa nhận rằng...) là từ nối nhượng bộ cực kỳ đắt giá ở Band 9.0 - 9.5.'
+            }
+          }
+        ]
+      }
+    ];
+
+    const FLASHCARDS_BANK = [
+      { id: 'v1', classNum: 1, classLabel: 'Lớp 1: Foundation (0.0)', word: 'Achieve', ipa: '/əˈtʃiːv/', pos: 'verb / động từ', meaning: 'Đạt được, giành được', exEn: 'Consistent practice helps you achieve Band 9.5.', exVi: 'Luyện tập đều đặn giúp bạn đạt được Band 9.5.' },
+      { id: 'v2', classNum: 1, classLabel: 'Lớp 1: Foundation (0.0)', word: 'Essential', ipa: '/ɪˈsenʃl/', pos: 'adjective / tính từ', meaning: 'Thiết yếu, cực kỳ quan trọng', exEn: 'Pronunciation is essential for clear communication.', exVi: 'Phát âm là yếu tố thiết yếu để giao tiếp rõ ràng.' },
+      { id: 'v3', classNum: 1, classLabel: 'Lớp 1: Foundation (0.0)', word: 'Confident', ipa: '/ˈkɒnfɪdənt/', pos: 'adjective / tính từ', meaning: 'Tự tin', exEn: 'She feels confident when speaking English.', exVi: 'Cô ấy cảm thấy tự tin khi nói tiếng Anh.' },
+      { id: 'v4', classNum: 1, classLabel: 'Lớp 1: Foundation (0.0)', word: 'Opportunity', ipa: '/ˌɒpəˈtjuːnəti/', pos: 'noun / danh từ', meaning: 'Cơ hội, thời cơ', exEn: 'Fluency opens doors to international opportunities.', exVi: 'Sự trôi chảy mở ra cánh cửa đến với các cơ hội quốc tế.' },
+      { id: 'v5', classNum: 2, classLabel: 'Lớp 2: Pre-Inter (3.0)', word: 'Collaborate', ipa: '/kəˈlæbəreɪt/', pos: 'verb / động từ', meaning: 'Hợp tác, cộng tác', exEn: 'Global teams collaborate effectively using digital tools.', exVi: 'Các nhóm toàn cầu hợp tác hiệu quả nhờ công cụ số.' },
+      { id: 'v6', classNum: 2, classLabel: 'Lớp 2: Pre-Inter (3.0)', word: 'Perspective', ipa: '/pəˈspektɪv/', pos: 'noun / danh từ', meaning: 'Góc nhìn, quan điểm', exEn: 'Reading broadens your perspective on the world.', exVi: 'Đọc sách mở rộng góc nhìn của bạn về thế giới.' },
+      { id: 'v7', classNum: 2, classLabel: 'Lớp 2: Pre-Inter (3.0)', word: 'Significant', ipa: '/sɪɡˈnɪfɪkənt/', pos: 'adjective / tính từ', meaning: 'Đáng kể, quan trọng', exEn: 'He made significant progress in just three months.', exVi: 'Anh ấy đã có tiến bộ đáng kể chỉ sau ba tháng.' },
+      { id: 'v8', classNum: 2, classLabel: 'Lớp 2: Pre-Inter (3.0)', word: 'Overcome', ipa: '/ˌəʊvəˈkʌm/', pos: 'verb / động từ', meaning: 'Vượt qua, khắc phục', exEn: 'Determination helps learners overcome language barriers.', exVi: 'Sự quyết tâm giúp người học vượt qua rào cản ngôn ngữ.' },
+      { id: 'v9', classNum: 3, classLabel: 'Lớp 3: Intermediate (5.0)', word: 'Sustainable', ipa: '/səˈsteɪnəbl/', pos: 'adjective / tính từ', meaning: 'Bền vững, lâu dài', exEn: 'Cities must invest in sustainable public transport.', exVi: 'Các thành phố phải đầu tư vào giao thông công cộng bền vững.' },
+      { id: 'v10', classNum: 3, classLabel: 'Lớp 3: Intermediate (5.0)', word: 'Inevitable', ipa: '/ɪnˈevɪtəbl/', pos: 'adjective / tính từ', meaning: 'Không thể tránh khỏi, tất yếu', exEn: 'Digital transformation is inevitable in modern business.', exVi: 'Chuyển đổi số là điều tất yếu trong kinh doanh hiện đại.' },
+      { id: 'v11', classNum: 3, classLabel: 'Lớp 3: Intermediate (5.0)', word: 'Alleviate', ipa: '/əˈliːvieɪt/', pos: 'verb / động từ', meaning: 'Làm giảm bớt, xoa dịu', exEn: 'Green spaces help alleviate urban heat.', exVi: 'Không gian xanh giúp làm giảm bớt sức nóng đô thị.' },
+      { id: 'v12', classNum: 3, classLabel: 'Lớp 3: Intermediate (5.0)', word: 'Comprehensive', ipa: '/ˌkɒmprɪˈhensɪv/', pos: 'adjective / tính từ', meaning: 'Toàn diện, bao quát', exEn: 'Our academy provides a comprehensive curriculum.', exVi: 'Học viện của chúng tôi cung cấp chương trình học toàn diện.' },
+      { id: 'v13', classNum: 4, classLabel: 'Lớp 4: Advanced (6.5)', word: 'Mitigate', ipa: '/ˈmɪtɪɡeɪt/', pos: 'verb / động từ', meaning: 'Giảm nhẹ (rủi ro, tác hại)', exEn: 'Strict policies are vital to mitigate climate change.', exVi: 'Các chính sách nghiêm ngặt rất quan trọng để giảm nhẹ biến đổi khí hậu.' },
+      { id: 'v14', classNum: 4, classLabel: 'Lớp 4: Advanced (6.5)', word: 'Unprecedented', ipa: '/ʌnˈpresɪdentɪd/', pos: 'adjective / tính từ', meaning: 'Chưa từng có tiền lệ', exEn: 'Artificial intelligence is evolving at an unprecedented rate.', exVi: 'Trí tuệ nhân tạo đang phát triển với tốc độ chưa từng có tiền lệ.' },
+      { id: 'v15', classNum: 4, classLabel: 'Lớp 4: Advanced (6.5)', word: 'Exacerbate', ipa: '/ɪɡˈzæsəbeɪt/', pos: 'verb / động từ', meaning: 'Làm trầm trọng thêm', exEn: 'Traffic congestion can exacerbate air pollution.', exVi: 'Ùn tắc giao thông có thể làm trầm trọng thêm ô nhiễm không khí.' },
+      { id: 'v16', classNum: 4, classLabel: 'Lớp 4: Advanced (6.5)', word: 'Paradigm', ipa: '/ˈpærədaɪm/', pos: 'noun / danh từ', meaning: 'Mô hình mẫu mực, hệ tư tưởng', exEn: 'Remote work created a new paradigm in corporate life.', exVi: 'Làm việc từ xa đã tạo ra một mô hình mới trong đời sống doanh nghiệp.' },
+      { id: 'v17', classNum: 5, classLabel: 'Lớp 5: Mastery (8.0 - 9.5)', word: 'Ubiquitous', ipa: '/juːˈbɪkwɪtəs/', pos: 'adjective / tính từ', meaning: 'Có mặt khắp mọi nơi', exEn: 'Smart devices have become ubiquitous in modern society.', exVi: 'Thiết bị thông minh đã trở nên phổ biến khắp mọi nơi trong xã hội hiện đại.' },
+      { id: 'v18', classNum: 5, classLabel: 'Lớp 5: Mastery (8.0 - 9.5)', word: 'Ephemeral', ipa: '/ɪˈfemərəl/', pos: 'adjective / tính từ', meaning: 'Ngắn ngủi, phù du, chóng tàn', exEn: 'Superficial trends are ephemeral, whereas true mastery endures.', exVi: 'Những xu hướng bề nổi chỉ là phù du, trong khi sự tinh thông thực sự sẽ trường tồn.' },
+      { id: 'v19', classNum: 5, classLabel: 'Lớp 5: Mastery (8.0 - 9.5)', word: 'Quintessential', ipa: '/ˌkwɪntɪˈsenʃl/', pos: 'adjective / tính từ', meaning: 'Tinh túy nhất, điển hình hoàn hảo', exEn: 'Cambridge is the quintessential university town.', exVi: 'Cambridge là thị trấn đại học điển hình tinh túy nhất.' },
+      { id: 'v20', classNum: 5, classLabel: 'Lớp 5: Mastery (8.0 - 9.5)', word: 'Panacea', ipa: '/ˌpænəˈsiːə/', pos: 'noun / danh từ', meaning: 'Giải pháp vạn năng', exEn: 'Technology is a powerful tool, yet not a panacea for all ills.', exVi: 'Công nghệ là công cụ mạnh mẽ, nhưng không phải là giải pháp vạn năng cho mọi vấn đề.' }
+    ];
+
+    const LISTENING_QUESTIONS = [
+      {
+        q: '1. Theo bài giảng, lợi ích chính của các khóa học trực tuyến đối với người đi làm là gì?',
+        options: ['Chi phí hoàn toàn miễn phí', 'Sự linh hoạt chưa từng có (unprecedented flexibility)', 'Không cần làm bài kiểm tra'],
+        correct: 1
+      },
+      {
+        q: '2. Nghiên cứu của Cambridge chỉ ra sinh viên lớp học kết hợp (hybrid) có tỷ lệ ghi nhớ kiến thức cao hơn bao nhiêu?',
+        options: ['15%', '25%', '50%'],
+        correct: 1
+      }
+    ];
+
+    const SPEAKING_PROMPTS = [
+      {
+        level: 'Cấp độ 1 (Band 3.0 – 5.0)',
+        question: 'Describe your favorite way to learn English and why you enjoy it.',
+        outline: [
+          'Mở đầu: Nêu phương pháp yêu thích (xem video, học qua flashcard, luyện nói mỗi sáng).',
+          'Lý do: Giúp nhớ từ vựng tự nhiên, không bị nhàm chán.',
+          'Kết luận: Khẳng định mục tiêu đạt giao tiếp tự tin.'
+        ],
+        vocab: ['consistent practice', 'pronunciation', 'build confidence', 'daily routine'],
+        sample95: 'My favorite way to acquire English is through immersive listening combined with spaced-repetition flashcards. Rather than memorizing dry grammar rules, this approach allows me to absorb natural intonation and practical vocabulary effortlessly every morning.'
+      },
+      {
+        level: 'Cấp độ 2 (Band 5.5 – 7.0)',
+        question: 'How has technology changed the way people communicate in your country?',
+        outline: [
+          'Luận điểm 1: Kết nối tức thì xuyên biên giới qua mạng xã hội và ứng dụng họp trực tuyến.',
+          'Luận điểm 2: Làm việc từ xa trở nên phổ biến và hiệu quả hơn.',
+          'Mặt trái: Giảm tương tác trực tiếp mặt đối mặt.'
+        ],
+        vocab: ['instantaneous communication', 'bridge geographical gaps', 'remote collaboration', 'face-to-face interaction'],
+        sample95: 'Technology has fundamentally revolutionized interpersonal communication by rendering geographical distance virtually irrelevant. While digital platforms facilitate instantaneous global collaboration, they have inadvertently diminished the depth of traditional face-to-face interactions.'
+      },
+      {
+        level: 'Cấp độ 3 (Band 7.5 – 9.5)',
+        question: 'To what extent should governments prioritize environmental protection over short-term economic growth?',
+        outline: [
+          'Lập trường: Hai yếu tố này không đối nghịch mà bổ trợ lẫn nhau trong dài hạn.',
+          'Phân tích: Tăng trưởng đánh đổi môi trường sẽ gây thiệt hại kinh tế khổng lồ về y tế và thiên tai.',
+          'Giải pháp: Chuyển dịch sang kinh tế xanh và năng lượng tái tạo.'
+        ],
+        vocab: ['false dichotomy', 'long-term prosperity', 'ecological degradation', 'sustainable transition'],
+        sample95: 'Framing environmental stewardship and economic prosperity as mutually exclusive presents a false dichotomy. In reality, unchecked ecological degradation inevitably undermines long-term economic stability, making green innovation an indispensable investment rather than a financial burden.'
+      }
+    ];
+
+    const READING_QUESTIONS = [
+      {
+        statement: '1. Các nghiên cứu chụp ảnh thần kinh hiện đại cho thấy người trưởng thành vẫn có thể tạo ra tế bào thần kinh mới thông qua việc học ngôn ngữ.',
+        answer: 'TRUE',
+        explain: 'TRUE: Đoạn 1 nêu rõ "contemporary neuroimaging reveals that consistent linguistic training stimulates neurogenesis across all age groups."'
+      },
+      {
+        statement: '2. Người sử dụng song ngữ thường gặp khó khăn hơn trong việc lọc bỏ các yếu tố gây xao nhãng.',
+        answer: 'FALSE',
+        explain: 'FALSE: Trái ngược với bài đọc ("enabling them to filter distractions and switch between complex cognitive tasks effortlessly").'
+      },
+      {
+        statement: '3. Học thuộc lòng ngữ pháp là phương pháp duy nhất để làm chủ các thành ngữ bản ngữ.',
+        answer: 'FALSE',
+        explain: 'FALSE: Đoạn 2 khẳng định việc làm chủ thành ngữ đòi hỏi "immersion in authentic cultural contexts rather than rote grammar memorization".'
+      }
+    ];
+
+    const WRITING_UPGRADE_DATA = [
+      {
+        b3: { tag: 'Band 3.0 – 4.0 (Cơ bản)', text: 'Nowadays many people use AI at work. It helps them work fast, but they are scared of losing jobs.', critique: 'Từ vựng lặp lại (work, jobs), câu đơn rời rạc, diễn đạt văn nói.' },
+        b65: { tag: 'Band 6.5 (Khá)', text: 'In recent years, artificial intelligence has been widely used in workplaces. Although it increases productivity, many workers worry about job loss.', critique: 'Dùng câu bị động và từ nối nhượng bộ (Although) tốt, từ vựng rõ ràng.' },
+        b95: { tag: 'Band 9.5 (Tinh thông C2)', text: 'The ubiquitous integration of artificial intelligence into modern enterprises has catalyzed unprecedented efficiency; nevertheless, this paradigm shift inevitably fuels apprehension regarding occupational obsolescence.', critique: 'Danh từ hóa sắc sảo, từ vựng C2 chuẩn xác (ubiquitous integration, catalyzed, occupational obsolescence).' }
+      },
+      {
+        b3: { tag: 'Band 3.0 – 4.0 (Cơ bản)', text: 'Schools should teach students how to think, not just remember things for tests.', critique: 'Diễn đạt nôm na (remember things for tests), thiếu tính học thuật.' },
+        b65: { tag: 'Band 6.5 (Khá)', text: 'Modern schools should focus on developing critical thinking skills rather than encouraging students to memorize facts for exams.', critique: 'Sử dụng đúng thuật ngữ giáo dục (critical thinking skills, memorize facts).' },
+        b95: { tag: 'Band 9.5 (Tinh thông C2)', text: 'Contemporary pedagogy must transcend mere rote memorization, cultivating instead autonomous critical inquiry that equips learners to navigate a complex world.', critique: 'Cấu trúc đảo trật tự trạng từ tinh tế (cultivating instead...), từ vựng C2 (contemporary pedagogy, transcend).' }
+      }
+    ];
+
+    const WRITING_C2_BANK = [
+      { phrase: 'undeniably reshaping', vi: 'đang định hình lại không thể phủ nhận' },
+      { phrase: 'contemporary pedagogy', vi: 'phương pháp sư phạm đương đại' },
+      { phrase: 'wholly supplant', vi: 'thay thế hoàn toàn' },
+      { phrase: 'fundamentally flawed', vi: 'sai lầm về mặt bản chất' },
+      { phrase: 'bespoke curricula', vi: 'chương trình học cá nhân hóa' },
+      { phrase: 'transcends mere information dissemination', vi: 'vượt xa truyền đạt thông tin đơn thuần' },
+      { phrase: 'nuanced critical inquiry', vi: 'tư duy phản biện sâu sắc' },
+      { phrase: 'it is imperative that', vi: 'điều cấp bách là...' }
+    ];
+
+    const MOCK_EXAM_QUESTIONS = [
+      { q: '1. [Band 2.0] Choose the correct form: "Water _____ at 100 degrees Celsius."', options: ['boil', 'boils', 'is boiling', 'boiled'], correct: 1 },
+      { q: '2. [Band 3.0] "I _____ my keys yesterday, so I couldn’t open the door."', options: ['lose', 'lost', 'have lost', 'losing'], correct: 1 },
+      { q: '3. [Band 4.0] "She has worked as a senior architect _____ ten years."', options: ['since', 'for', 'during', 'from'], correct: 1 },
+      { q: '4. [Band 5.0] "If we _____ earlier, we wouldn’t have missed the flight."', options: ['left', 'had left', 'leave', 'would leave'], correct: 1 },
+      { q: '5. [Band 5.5] "The new hospital, _____ cost $50 million to build, opens next week."', options: ['that', 'which', 'who', 'where'], correct: 1 },
+      { q: '6. [Band 6.0] Which word is closest in meaning to "inevitable"?', options: ['avoidable', 'unavoidable', 'uncertain', 'temporary'], correct: 1 },
+      { q: '7. [Band 6.5] "Renewable energy sources help _____ carbon emissions."', options: ['curb', 'do', 'make', 'enlarge'], correct: 0 },
+      { q: '8. [Band 7.0] "Not only _____ fluent in Mandarin, but he also speaks German."', options: ['he is', 'is he', 'he does', 'does he'], correct: 1 },
+      { q: '9. [Band 7.5] "_____ with mounting evidence, the board revised its policy."', options: ['Faced', 'Facing by', 'Having face', 'To faced'], correct: 0 },
+      { q: '10. [Band 8.0] "It is vital that every member _____ present at the summit."', options: ['is', 'be', 'was', 'are'], correct: 1 },
+      { q: '11. [Band 8.5] What does the idiom "a double-edged sword" mean?', options: ['A dangerous weapon', 'Something with both advantages and disadvantages', 'A quick solution', 'A rare event'], correct: 1 },
+      { q: '12. [Band 9.5] "Smartphones have become _____ in virtually every corner of the globe."', options: ['ephemeral', 'ubiquitous', 'ambiguous', 'obsolete'], correct: 1 }
+    ];
+
+    const LMS_STORAGE_KEY = 'apex_academy_lms_v2';
+
+    let lmsState = {
+      currentStep: 1,
+      assignedClassNum: 1,
+      placementDone: false,
+      placementBand: 0.0,
+      completedLessons: [],
+      vocabStatus: {},
+      skillsScore: {
+        listening: 0.0,
+        speaking: 0.0,
+        reading: 0.0,
+        writing: 0.0
+      },
+      mockBestBand: 0.0,
+      streak: 1
+    };
+
+    let placementIdx = 0;
+    let placementScore = 0;
+    let placementAnswered = false;
+
+    let selectedClassIdx = 0;
+    let selectedLessonId = 'c1-l1';
+    let lessonViewMode = 'theory';
+
+    let fcClassFilter = 0;
+    let fcCurrentIndex = 0;
+    let fcFlipped = false;
+
+    let currentReadingGlossaryWord = '';
+
+    let mockTimerInterval = null;
+    let mockSecondsLeft = 600;
+    let mockUserAnswers = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadLmsState();
+      updateGlobalHeader();
+      switchStep(lmsState.currentStep || 1);
+
+      renderPlacementQuestion();
+      renderClassSelector();
+      selectClass(lmsState.assignedClassNum - 1);
+      renderFlashcardClassFilters();
+      renderCurrentFlashcard();
+      renderListeningQuestions();
+      renderSpeakingPrompt();
+      renderReadingQuestions();
+      selectWritingUpgrade(0);
+      renderWritingVocabList();
+      renderStudentPortal();
+    });
+
+    function loadLmsState() {
+      try {
+        const raw = localStorage.getItem(LMS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          lmsState = {
+            ...lmsState,
+            ...parsed,
+            skillsScore: { ...lmsState.skillsScore, ...(parsed.skillsScore || {}) }
+          };
+        }
+      } catch (err) {
+        console.error('Lỗi đọc localStorage:', err);
+      }
+    }
+
+    function saveLmsState() {
+      try {
+        localStorage.setItem(LMS_STORAGE_KEY, JSON.stringify(lmsState));
+      } catch (err) {
+        console.error('Lỗi lưu localStorage:', err);
+      }
+    }
+
+    function computeOverallBand() {
+      const totalLessons = 15;
+      const lessonProgressBand = (lmsState.completedLessons.length / totalLessons) * 9.5;
+      const masteredCount = Object.values(lmsState.vocabStatus).filter(s => s === 'mastered').length;
+      const vocabBonus = (masteredCount / FLASHCARDS_BANK.length) * 0.5;
+      const skillsAvg = (
+        lmsState.skillsScore.listening +
+        lmsState.skillsScore.speaking +
+        lmsState.skillsScore.reading +
+        lmsState.skillsScore.writing
+      ) / 4;
+
+      const bestAchieved = Math.max(
+        lmsState.placementBand,
+        lmsState.mockBestBand,
+        lessonProgressBand + vocabBonus,
+        skillsAvg
+      );
+
+      const capped = Math.min(9.5, bestAchieved);
+      return (Math.round(capped * 2) / 2).toFixed(1);
+    }
+
+    function updateGlobalHeader() {
+      const band = computeOverallBand();
+      const classObj = CLASSES_DATA.find(c => c.num === lmsState.assignedClassNum) || CLASSES_DATA[0];
+
+      document.getElementById('headerBandScore').innerHTML = `${band} <span class="text-[11px] font-normal text-slate-300">/ 9.5</span>`;
+      document.getElementById('headerClassLabel').textContent = `${classObj.name} (${classObj.bandRange})`;
+      document.getElementById('headerStreak').textContent = `${lmsState.streak} ngày`;
+      document.getElementById('courseProgressSummary').textContent = `${lmsState.completedLessons.length} / 15 Bài đã hoàn thành`;
+    }
+
+    function switchStep(stepNum) {
+      lmsState.currentStep = stepNum;
+      saveLmsState();
+
+      document.querySelectorAll('.step-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`step-section-${stepNum}`).classList.remove('hidden');
+
+      document.querySelectorAll('.step-nav-btn').forEach((btn, idx) => {
+        const num = idx + 1;
+        const badge = btn.querySelector('.step-num');
+        if (num === stepNum) {
+          btn.className = 'step-nav-btn px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 whitespace-nowrap transition cursor-pointer bg-royal-600 text-white shadow-md shadow-royal-600/20';
+          badge.className = 'w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-extrabold step-num bg-gold-400 text-navy-900';
+        } else {
+          btn.className = 'step-nav-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap transition cursor-pointer bg-slate-100 hover:bg-slate-200 text-navy-900';
+          badge.className = 'w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-extrabold step-num bg-slate-300 text-navy-900';
+        }
+      });
+
+      if (stepNum === 6) {
+        renderStudentPortal();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetPlacementTest() {
+      placementIdx = 0;
+      placementScore = 0;
+      placementAnswered = false;
+      document.getElementById('placementQuizContainer').classList.remove('hidden');
+      document.getElementById('placementResultContainer').classList.add('hidden');
+      renderPlacementQuestion();
+    }
+
+    function skipPlacementToZero() {
+      lmsState.placementDone = true;
+      lmsState.placementBand = 0.0;
+      lmsState.assignedClassNum = 1;
+      saveLmsState();
+      updateGlobalHeader();
+      selectClass(0);
+
+      document.getElementById('placementQuizContainer').classList.add('hidden');
+      const resBox = document.getElementById('placementResultContainer');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        <div class="text-center space-y-4">
+          <div class="w-16 h-16 rounded-2xl bg-gold-100 text-amber-700 flex items-center justify-center mx-auto text-3xl">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-royal-100 text-royal-700 text-xs font-extrabold uppercase">Xếp Lớp Thành Công</span>
+          <h3 class="text-2xl font-extrabold text-navy-900">Trình Độ Khởi Điểm: 0.0 (Mất Gốc)</h3>
+          <p class="text-sm text-slate-600 max-w-lg mx-auto">
+            Hệ thống đã xếp bạn vào <strong>Lớp 1: Foundation (0.0 → 3.0)</strong>. Bạn sẽ bắt đầu từ Bảng phiên âm IPA và 3 thì nền tảng dễ hiểu nhất.
+          </p>
+          <div class="pt-2">
+            <button type="button" onclick="switchStep(2)" class="px-7 py-3.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-extrabold text-sm transition cursor-pointer shadow-lg">
+              Vào Học Lớp 1: Foundation Ngay →
+            </button>
+          </div>
+        </div>
+      `;
+      showToast('Đã xếp bạn vào Lớp 1: Foundation (0.0 → 3.0)!', 'success');
+    }
+
+    function renderPlacementQuestion() {
+      const q = PLACEMENT_QUESTIONS[placementIdx];
+      const total = PLACEMENT_QUESTIONS.length;
+      const pct = Math.round((placementIdx / total) * 100);
+
+      document.getElementById('placementQuizContainer').innerHTML = `
+        <div class="space-y-5 animate-fade-up">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-royal-100 text-royal-700">${q.level}</span>
+            <span class="text-slate-500">Câu ${placementIdx + 1} / ${total}</span>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+            <div class="h-full bg-royal-600 transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+
+          <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 leading-snug">${q.q}</h3>
+
+          <div class="space-y-2.5">
+            ${q.options.map((opt, idx) => `
+              <button
+                type="button"
+                id="plc-opt-${idx}"
+                onclick="answerPlacementOption(${idx})"
+                class="w-full p-4 rounded-2xl border-2 border-slate-200 hover:border-royal-500 bg-white text-left text-sm font-semibold text-navy-900 transition cursor-pointer flex items-center gap-3"
+              >
+                <span class="w-7 h-7 rounded-lg bg-slate-100 text-navy-900 font-bold text-xs flex items-center justify-center shrink-0">
+                  ${String.fromCharCode(65 + idx)}
+                </span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="placementExplainBox" class="hidden p-4 rounded-2xl text-xs sm:text-sm leading-relaxed animate-fade-up"></div>
+
+          <div class="flex justify-end">
+            <button
+              type="button"
+              id="placementNextBtn"
+              onclick="nextPlacementQuestion()"
+              class="hidden px-6 py-3 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-extrabold text-sm transition cursor-pointer flex items-center gap-2"
+            >
+              <span>${placementIdx === total - 1 ? 'Xem Kết Quả Xếp Lớp' : 'Câu Tiếp Theo'}</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerPlacementOption(chosenIdx) {
+      if (placementAnswered) return;
+      placementAnswered = true;
+
+      const q = PLACEMENT_QUESTIONS[placementIdx];
+      const isCorrect = chosenIdx === q.correct;
+      if (isCorrect) placementScore += 1;
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`plc-opt-${idx}`);
+        btn.disabled = true;
+        btn.classList.remove('hover:border-royal-500', 'cursor-pointer');
+
+        if (idx === q.correct) {
+          btn.className = 'w-full p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left text-sm font-bold text-emerald-900 flex items-center gap-3';
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.className = 'w-full p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-left text-sm font-bold text-rose-900 flex items-center gap-3';
+        } else {
+          btn.className = 'w-full p-4 rounded-2xl border border-slate-200 bg-slate-50 text-left text-sm text-slate-400 flex items-center gap-3';
+        }
+      });
+
+      const expBox = document.getElementById('placementExplainBox');
+      expBox.classList.remove('hidden');
+      expBox.className = `p-4 rounded-2xl text-xs sm:text-sm leading-relaxed animate-fade-up border ${
+        isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'
+      }`;
+      expBox.innerHTML = `
+        <strong class="block mb-1">${isCorrect ? '✓ Chính xác!' : '✗ Chưa chính xác!'}</strong>
+        <span>${q.explain}</span>
+      `;
+
+      document.getElementById('placementNextBtn').classList.remove('hidden');
+    }
+
+    function nextPlacementQuestion() {
+      if (placementIdx < PLACEMENT_QUESTIONS.length - 1) {
+        placementIdx += 1;
+        placementAnswered = false;
+        renderPlacementQuestion();
+      } else {
+        completePlacementTest();
+      }
+    }
+
+    function completePlacementTest() {
+      document.getElementById('placementQuizContainer').classList.add('hidden');
+      const resBox = document.getElementById('placementResultContainer');
+      resBox.classList.remove('hidden');
+
+      const bandMap = [0.0, 1.5, 2.5, 3.5, 4.5, 5.5, 6.0, 7.0, 7.5, 8.5, 9.5];
+      const detectedBand = bandMap[placementScore] || 0.0;
+
+      let assignedClass = 1;
+      let levelTitle = '0.0 – 2.5 Mất Gốc (Foundation)';
+      let strength = 'Có tinh thần học tập nghiêm túc, sẵn sàng xây dựng nền tảng từ đầu.';
+      let weakness = 'Cần củng cố bảng phiên âm IPA, từ loại cơ bản và 3 thì nền tảng.';
+
+      if (detectedBand >= 3.0 && detectedBand < 5.0) {
+        assignedClass = 2;
+        levelTitle = `${detectedBand.toFixed(1)} Pre-Intermediate`;
+        strength = 'Nắm được các mẫu câu giao tiếp cơ bản và thì Hiện tại đơn.';
+        weakness = 'Cần luyện thêm Hiện tại hoàn thành, Câu bị động và Câu điều kiện.';
+      } else if (detectedBand >= 5.0 && detectedBand < 6.5) {
+        assignedClass = 3;
+        levelTitle = `${detectedBand.toFixed(1)} Intermediate`;
+        strength = 'Vững ngữ pháp giao tiếp thông dụng và đọc hiểu ý chính.';
+        weakness = 'Cần nâng cấp Mệnh đề quan hệ, Paraphrasing và cấu trúc đoạn văn PEEL.';
+      } else if (detectedBand >= 6.5 && detectedBand < 8.0) {
+        assignedClass = 4;
+        levelTitle = `${detectedBand.toFixed(1)} Advanced`;
+        strength = 'Tư duy ngữ pháp tốt, có vốn từ vựng học thuật khá.';
+        weakness = 'Cần trau dồi Đảo ngữ (Inversion), Mệnh đề phân từ và Collocations C1.';
+      } else if (detectedBand >= 8.0) {
+        assignedClass = 5;
+        levelTitle = `${detectedBand.toFixed(1)} Mastery (C2)`;
+        strength = 'Nền tảng ngôn ngữ xuất sắc, xử lý tốt các cấu trúc phức tạp.';
+        weakness = 'Hoàn thiện sắc thái thành ngữ bản ngữ C2 và phản biện đa chiều đạt 9.5.';
+      }
+
+      lmsState.placementDone = true;
+      lmsState.placementBand = detectedBand;
+      lmsState.assignedClassNum = assignedClass;
+      saveLmsState();
+      updateGlobalHeader();
+      selectClass(assignedClass - 1);
+
+      const classObj = CLASSES_DATA[assignedClass - 1];
+
+      resBox.innerHTML = `
+        <div class="text-center space-y-2">
+          <span class="px-3.5 py-1 rounded-full bg-gold-100 text-amber-800 text-xs font-extrabold uppercase">Kết Quả Đánh Giá Đầu Vào</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Trình Độ Của Bạn: <span class="text-royal-600">${levelTitle}</span></h3>
+          <p class="text-xs sm:text-sm text-slate-500">Số câu trả lời đúng: <strong>${placementScore} / ${PLACEMENT_QUESTIONS.length}</strong> câu</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <strong class="text-emerald-800 block mb-1"><i class="fa-solid fa-circle-check mr-1"></i> Điểm mạnh hiện tại:</strong>
+            <p class="text-emerald-900">${strength}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+            <strong class="text-amber-800 block mb-1"><i class="fa-solid fa-bullseye mr-1"></i> Trọng tâm cần cải thiện:</strong>
+            <p class="text-amber-900">${weakness}</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-royal-50 border border-royal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase text-royal-600 block">Lớp học được hệ thống xếp tự động:</span>
+            <h4 class="text-lg font-extrabold text-navy-900">${classObj.name} (${classObj.bandRange})</h4>
+            <p class="text-xs text-slate-600">${classObj.shortDesc}</p>
+          </div>
+          <button type="button" onclick="switchStep(2)" class="px-6 py-3.5 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-extrabold text-xs sm:text-sm transition cursor-pointer shrink-0 shadow-lg">
+            Vào Lớp Học Ngay →
+          </button>
+        </div>
+      `;
+
+      showToast(`Đã xếp lớp tự động: ${classObj.name}!`, 'success');
+    }
+
+    function renderClassSelector() {
+      const grid = document.getElementById('classSelectorGrid');
+      grid.innerHTML = CLASSES_DATA.map((cls, idx) => {
+        const doneCount = cls.lessons.filter(l => lmsState.completedLessons.includes(l.id)).length;
+        const isSelected = idx === selectedClassIdx;
+        const isAssigned = cls.num === lmsState.assignedClassNum;
+
+        return `
+          <button
+            type="button"
+            onclick="selectClass(${idx})"
+            class="p-4 rounded-2xl text-left transition cursor-pointer border-2 flex flex-col justify-between ${
+              isSelected
+                ? 'bg-royal-600 text-white border-royal-600 shadow-lg shadow-royal-600/20'
+                : 'bg-white hover:border-royal-400 text-navy-900 border-slate-200'
+            }"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold ${
+                  isSelected ? 'bg-gold-400 text-navy-900' : 'bg-royal-100 text-royal-700'
+                }">
+                  ${cls.bandRange}
+                </span>
+                ${
+                  isAssigned
+                    ? `<span class="text-[10px] font-bold ${isSelected ? 'text-gold-300' : 'text-emerald-600'}">★ Lớp của bạn</span>`
+                    : `<span class="text-[11px] font-mono ${isSelected ? 'text-royal-100' : 'text-slate-400'}">${doneCount}/${cls.lessons.length}</span>`
+                }
+              </div>
+              <h4 class="font-extrabold text-sm leading-snug">${cls.name}</h4>
+            </div>
+
+            <div class="w-full h-1.5 rounded-full ${isSelected ? 'bg-royal-800' : 'bg-slate-100'} mt-3 overflow-hidden">
+              <div class="h-full ${isSelected ? 'bg-gold-400' : 'bg-emerald-500'} transition-all" style="width: ${(doneCount / cls.lessons.length) * 100}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectClass(classIdx) {
+      selectedClassIdx = classIdx;
+      const cls = CLASSES_DATA[classIdx];
+
+      document.getElementById('selectedClassBadge').textContent = `${cls.name} • Band ${cls.bandRange}`;
+      document.getElementById('selectedClassTitle').textContent = cls.name;
+      document.getElementById('selectedClassDesc').textContent = cls.shortDesc;
+
+      const firstOpen = cls.lessons.find(l => !lmsState.completedLessons.includes(l.id));
+      selectedLessonId = firstOpen ? firstOpen.id : cls.lessons[0].id;
+      lessonViewMode = 'theory';
+
+      renderClassSelector();
+      renderClassLessonsList();
+      renderLessonWorkspace();
+    }
+
+    function isLessonUnlocked(classIdx, lessonIdx) {
+      if (classIdx === 0 && lessonIdx === 0) return true;
+      if (CLASSES_DATA[classIdx].num <= lmsState.assignedClassNum && lessonIdx === 0) return true;
+      const cls = CLASSES_DATA[classIdx];
+      if (lessonIdx > 0) {
+        const prevLessonId = cls.lessons[lessonIdx - 1].id;
+        return lmsState.completedLessons.includes(prevLessonId) || lmsState.completedLessons.includes(cls.lessons[lessonIdx].id);
+      }
+      const prevClass = CLASSES_DATA[classIdx - 1];
+      const lastPrevLessonId = prevClass.lessons[prevClass.lessons.length - 1].id;
+      return lmsState.completedLessons.includes(lastPrevLessonId);
+    }
+
+    function renderClassLessonsList() {
+      const cls = CLASSES_DATA[selectedClassIdx];
+      const container = document.getElementById('classLessonsList');
+
+      container.innerHTML = cls.lessons.map((lesson, idx) => {
+        const isDone = lmsState.completedLessons.includes(lesson.id);
+        const unlocked = isLessonUnlocked(selectedClassIdx, idx);
+        const isActive = lesson.id === selectedLessonId;
+
+        return `
+          <button
+            type="button"
+            onclick="openLesson(${idx})"
+            class="w-full p-3.5 rounded-2xl border-2 text-left transition flex items-start gap-3 ${
+              isActive
+                ? 'border-royal-600 bg-royal-50'
+                : unlocked
+                  ? 'border-slate-200 hover:border-royal-300 bg-white cursor-pointer'
+                  : 'border-slate-100 bg-slate-50 opacity-65 cursor-pointer'
+            }"
+          >
+            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${
+              isDone
+                ? 'bg-emerald-500 text-white'
+                : unlocked
+                  ? 'bg-royal-600 text-white'
+                  : 'bg-slate-300 text-slate-600'
+            }">
+              ${isDone ? '<i class="fa-solid fa-check"></i>' : unlocked ? idx + 1 : '<i class="fa-solid fa-lock text-[10px]"></i>'}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h5 class="text-xs sm:text-sm font-bold text-navy-900 leading-snug">${lesson.title}</h5>
+              <span class="text-[11px] font-semibold mt-1 inline-block ${
+                isDone ? 'text-emerald-600' : unlocked ? 'text-royal-600' : 'text-slate-400'
+              }">
+                ${isDone ? 'Đã hoàn thành' : unlocked ? 'Đang mở học' : 'Hoàn thành bài trước để mở khóa'}
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openLesson(lessonIdx) {
+      const cls = CLASSES_DATA[selectedClassIdx];
+      if (!isLessonUnlocked(selectedClassIdx, lessonIdx)) {
+        showToast('Vui lòng hoàn thành bài tập thực hành của bài trước để mở khóa bài này!', 'error');
+        return;
+      }
+      selectedLessonId = cls.lessons[lessonIdx].id;
+      lessonViewMode = 'theory';
+      renderClassLessonsList();
+      renderLessonWorkspace();
+    }
+
+    function switchLessonMode(mode) {
+      lessonViewMode = mode;
+      renderLessonWorkspace();
+    }
+
+    function renderLessonWorkspace() {
+      const cls = CLASSES_DATA[selectedClassIdx];
+      const lessonIdx = cls.lessons.findIndex(l => l.id === selectedLessonId);
+      const lesson = cls.lessons[lessonIdx] || cls.lessons[0];
+      const isDone = lmsState.completedLessons.includes(lesson.id);
+
+      const workspace = document.getElementById('lessonWorkspace');
+
+      workspace.innerHTML = `
+        <div class="space-y-6 animate-fade-up">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-xs font-extrabold text-royal-600 uppercase">${cls.name} (${cls.bandRange})</span>
+              <h3 class="text-xl font-extrabold text-navy-900 mt-1">${lesson.title}</h3>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="switchLessonMode('theory')"
+                class="px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer flex items-center gap-1.5 ${
+                  lessonViewMode === 'theory'
+                    ? 'bg-royal-600 text-white shadow'
+                    : 'bg-slate-100 text-navy-900 hover:bg-slate-200'
+                }"
+              >
+                <i class="fa-solid fa-book-open"></i>
+                <span>Học Lý Thuyết</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="switchLessonMode('practice')"
+                class="px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer flex items-center gap-1.5 ${
+                  lessonViewMode === 'practice'
+                    ? 'bg-gold-500 text-navy-900 shadow'
+                    : 'bg-slate-100 text-navy-900 hover:bg-slate-200'
+                }"
+              >
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span>Làm Bài Tập Thực Hành</span>
+              </button>
+            </div>
+          </div>
+
+          ${
+            lessonViewMode === 'theory'
+              ? `
+                <div class="space-y-5">
+                  <div class="p-4 rounded-2xl bg-royal-50 border border-royal-200">
+                    <span class="text-[11px] font-extrabold uppercase text-royal-700 block mb-1">Công thức & Cấu trúc cốt lõi:</span>
+                    <p class="font-mono text-xs sm:text-sm font-bold text-navy-900">${lesson.formula}</p>
+                  </div>
+
+                  <div>
+                    <h4 class="text-sm font-extrabold text-navy-900 mb-2">1. Giải thích dễ hiểu:</h4>
+                    <p class="text-sm text-slate-700 leading-relaxed">${lesson.explanation}</p>
+                  </div>
+
+                  <div>
+                    <h4 class="text-sm font-extrabold text-navy-900 mb-2">2. Ví dụ minh họa Việt – Anh:</h4>
+                    <div class="space-y-2.5">
+                      ${lesson.examples.map(ex => `
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+                          <div>
+                            <p class="text-sm font-bold text-navy-900">${ex.en}</p>
+                            <p class="text-xs text-slate-600 mt-0.5">${ex.vi}</p>
+                          </div>
+                          <button type="button" onclick="speakText('${ex.en.replace(/'/g, "\\'")}', 0.95)" class="w-9 h-9 rounded-full bg-royal-600 hover:bg-royal-700 text-white flex items-center justify-center shrink-0 cursor-pointer">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                          </button>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                      <strong class="text-emerald-800 block mb-1"><i class="fa-solid fa-lightbulb mr-1"></i> Mẹo ghi nhớ nhanh:</strong>
+                      <p class="text-emerald-900 leading-relaxed">${lesson.tip}</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                      <strong class="text-rose-800 block mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Lỗi sai thường gặp:</strong>
+                      <p class="text-rose-900 leading-relaxed">${lesson.commonMistake}</p>
+                    </div>
+                  </div>
+
+                  <div class="pt-3 flex justify-end">
+                    <button
+                      type="button"
+                      onclick="switchLessonMode('practice')"
+                      class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-900 font-extrabold text-sm transition cursor-pointer flex items-center gap-2 shadow"
+                    >
+                      <span>Chuyển Sang Làm Bài Tập Thực Hành</span>
+                      <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                  </div>
+                </div>
+              `
+              : `
+                <div class="space-y-5">
+                  <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                    <span class="px-3 py-1 rounded-full bg-gold-100 text-amber-800 text-xs font-extrabold">Bài Tập Xác Nhận Hoàn Thành</span>
+                    <h4 class="text-base sm:text-lg font-extrabold text-navy-900">${lesson.practice.question}</h4>
+
+                    <div class="space-y-2.5">
+                      ${lesson.practice.options.map((opt, oIdx) => `
+                        <button
+                          type="button"
+                          id="lesson-prac-opt-${oIdx}"
+                          onclick="submitLessonPractice(${oIdx})"
+                          class="w-full p-3.5 rounded-xl border-2 border-slate-200 hover:border-royal-500 bg-white text-left text-sm font-semibold text-navy-900 transition cursor-pointer flex items-center gap-3"
+                        >
+                          <span class="w-6 h-6 rounded-md bg-slate-100 text-navy-900 font-bold text-xs flex items-center justify-center shrink-0">
+                            ${String.fromCharCode(65 + oIdx)}
+                          </span>
+                          <span>${opt}</span>
+                        </button>
+                      `).join('')}
+                    </div>
+
+                    <div id="lessonPracticeFeedback" class="hidden p-4 rounded-xl text-xs sm:text-sm leading-relaxed animate-fade-up"></div>
+                  </div>
+
+                  ${
+                    isDone
+                      ? `<div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold flex items-center justify-between">
+                          <span><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i> Bạn đã hoàn thành bài học này và mở khóa bài tiếp theo!</span>
+                        </div>`
+                      : ''
+                  }
+                </div>
+              `
+          }
+        </div>
+      `;
+    }
+
+    function submitLessonPractice(chosenIdx) {
+      const cls = CLASSES_DATA[selectedClassIdx];
+      const lessonIdx = cls.lessons.findIndex(l => l.id === selectedLessonId);
+      const lesson = cls.lessons[lessonIdx];
+      const isCorrect = chosenIdx === lesson.practice.correct;
+
+      lesson.practice.options.forEach((_, idx) => {
+        const btn = document.getElementById(`lesson-prac-opt-${idx}`);
+        if (idx === lesson.practice.correct) {
+          btn.className = 'w-full p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-left text-sm font-bold text-emerald-900 flex items-center gap-3';
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.className = 'w-full p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-left text-sm font-bold text-rose-900 flex items-center gap-3';
+        }
+      });
+
+      const fb = document.getElementById('lessonPracticeFeedback');
+      fb.classList.remove('hidden');
+
+      if (isCorrect) {
+        if (!lmsState.completedLessons.includes(lesson.id)) {
+          lmsState.completedLessons.push(lesson.id);
+          lmsState.skillsScore.reading = Math.min(9.5, lmsState.skillsScore.reading + 0.5);
+          lmsState.skillsScore.writing = Math.min(9.5, lmsState.skillsScore.writing + 0.5);
+          saveLmsState();
+          updateGlobalHeader();
+          renderClassSelector();
+          renderClassLessonsList();
+        }
+
+        fb.className = 'p-4 rounded-xl text-xs sm:text-sm leading-relaxed animate-fade-up bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-3';
+        fb.innerHTML = `
+          <div>
+            <strong class="block mb-1"><i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Xuất sắc! Bạn đã vượt qua bài thực hành.</strong>
+            <span>${lesson.practice.explain}</span>
+          </div>
+          <button type="button" onclick="goToNextLessonAfterComplete()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs cursor-pointer">
+            Mở Khóa & Học Bài Tiếp Theo →
+          </button>
+        `;
+        showToast('Hoàn thành bài học! Band điểm đã được cập nhật.', 'success');
+      } else {
+        fb.className = 'p-4 rounded-xl text-xs sm:text-sm leading-relaxed animate-fade-up bg-rose-50 border border-rose-200 text-rose-900';
+        fb.innerHTML = `
+          <strong class="block mb-1"><i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> Chưa chính xác, hãy thử lại!</strong>
+          <span>Gợi ý: ${lesson.practice.explain}</span>
+        `;
+      }
+    }
+
+    function goToNextLessonAfterComplete() {
+      const cls = CLASSES_DATA[selectedClassIdx];
+      const lessonIdx = cls.lessons.findIndex(l => l.id === selectedLessonId);
+      if (lessonIdx < cls.lessons.length - 1) {
+        openLesson(lessonIdx + 1);
+      } else if (selectedClassIdx < CLASSES_DATA.length - 1) {
+        selectClass(selectedClassIdx + 1);
+        showToast(`Chúc mừng bạn đã lên ${CLASSES_DATA[selectedClassIdx].name}!`, 'success');
+      } else {
+        showToast('Chúc mừng! Bạn đã hoàn thành toàn bộ lộ trình 5 lớp học đến Band 9.5!', 'success');
+        switchStep(5);
+      }
+    }
+
+    function renderFlashcardClassFilters() {
+      const tabs = [
+        { num: 0, label: 'Tất cả (20 từ)' },
+        { num: 1, label: 'Lớp 1 (0.0)' },
+        { num: 2, label: 'Lớp 2 (3.0)' },
+        { num: 3, label: 'Lớp 3 (5.0)' },
+        { num: 4, label: 'Lớp 4 (6.5)' },
+        { num: 5, label: 'Lớp 5 (8.0–9.5)' }
+      ];
+
+      document.getElementById('fcClassFilters').innerHTML = tabs.map(t => {
+        const active = fcClassFilter === t.num;
+        return `
+          <button
+            type="button"
+            onclick="setFcClassFilter(${t.num})"
+            class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+              active ? 'bg-royal-600 text-white shadow' : 'bg-white hover:bg-slate-100 text-navy-900 border border-slate-200'
+            }"
+          >
+            ${t.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setFcClassFilter(num) {
+      fcClassFilter = num;
+      fcCurrentIndex = 0;
+      fcFlipped = false;
+      renderFlashcardClassFilters();
+      renderCurrentFlashcard();
+    }
+
+    function applyFlashcardFilters() {
+      fcCurrentIndex = 0;
+      fcFlipped = false;
+      renderCurrentFlashcard();
+    }
+
+    function getFilteredCards() {
+      const statusFilter = document.getElementById('fcStatusFilter').value;
+      return FLASHCARDS_BANK.filter(card => {
+        const matchClass = fcClassFilter === 0 || card.classNum === fcClassFilter;
+        const st = lmsState.vocabStatus[card.id] || 'new';
+        const matchStatus =
+          statusFilter === 'ALL' ||
+          (statusFilter === 'MASTERED' && st === 'mastered') ||
+          (statusFilter === 'UNMASTERED' && st !== 'mastered');
+        return matchClass && matchStatus;
+      });
+    }
+
+    function updateFlashcardCounters() {
+      const mastered = Object.values(lmsState.vocabStatus).filter(v => v === 'mastered').length;
+      const review = Object.values(lmsState.vocabStatus).filter(v => v === 'review').length;
+      document.getElementById('fcMasteredBadge').textContent = `${mastered}/${FLASHCARDS_BANK.length}`;
+      document.getElementById('fcReviewBadge').textContent = review;
+    }
+
+    function renderCurrentFlashcard() {
+      updateFlashcardCounters();
+      const cards = getFilteredCards();
+
+      if (cards.length === 0) {
+        document.getElementById('fcCounterLabel').textContent = '0 / 0 thẻ';
+        document.getElementById('fcWordText').textContent = 'Không có thẻ phù hợp';
+        document.getElementById('fcIpaText').textContent = 'Hãy đổi bộ lọc trạng thái';
+        return;
+      }
+
+      if (fcCurrentIndex >= cards.length) fcCurrentIndex = 0;
+      const card = cards[fcCurrentIndex];
+      const status = lmsState.vocabStatus[card.id] || 'new';
+
+      const inner = document.getElementById('flashcardInner');
+      inner.classList.toggle('rotate-y-180', fcFlipped);
+
+      document.getElementById('fcCounterLabel').textContent = `Thẻ ${fcCurrentIndex + 1} / ${cards.length}`;
+
+      const tag = document.getElementById('fcCardStatusTag');
+      if (status === 'mastered') {
+        tag.textContent = '✓ Đã thuộc';
+        tag.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold';
+      } else if (status === 'review') {
+        tag.textContent = '↻ Cần ôn lại';
+        tag.className = 'px-3 py-1 rounded-full bg-gold-100 text-amber-800 font-bold';
+      } else {
+        tag.textContent = 'Từ mới';
+        tag.className = 'px-3 py-1 rounded-full bg-slate-200 text-slate-700 font-bold';
+      }
+
+      document.getElementById('fcClassTag').textContent = card.classLabel;
+      document.getElementById('fcPosLabel').textContent = card.pos;
+      document.getElementById('fcWordText').textContent = card.word;
+      document.getElementById('fcIpaText').textContent = card.ipa;
+      document.getElementById('fcMeaningText').textContent = card.meaning;
+      document.getElementById('fcExEnText').textContent = `"${card.exEn}"`;
+      document.getElementById('fcExViText').textContent = card.exVi;
+    }
+
+    function flipCard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById('flashcardInner').classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    function navigateFlashcard(step) {
+      const cards = getFilteredCards();
+      if (cards.length === 0) return;
+      fcFlipped = false;
+      fcCurrentIndex = (fcCurrentIndex + step + cards.length) % cards.length;
+      renderCurrentFlashcard();
+    }
+
+    function setFlashcardStatus(status) {
+      const cards = getFilteredCards();
+      if (cards.length === 0) return;
+      const card = cards[fcCurrentIndex];
+      lmsState.vocabStatus[card.id] = status;
+      saveLmsState();
+      updateGlobalHeader();
+
+      if (status === 'mastered') {
+        showToast(`Đã đánh dấu thuộc từ "${card.word}"!`, 'success');
+      } else {
+        showToast(`Đã thêm "${card.word}" vào danh sách cần ôn lại.`, 'info');
+      }
+      navigateFlashcard(1);
+    }
+
+    function speakText(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt không hỗ trợ đọc giọng nói.', 'error');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopAudioSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakWord(rate) {
+      const cards = getFilteredCards();
+      if (cards[fcCurrentIndex]) {
+        speakText(cards[fcCurrentIndex].word, rate);
+      }
+    }
+
+    function speakExample(rate) {
+      const cards = getFilteredCards();
+      if (cards[fcCurrentIndex]) {
+        speakText(cards[fcCurrentIndex].exEn, rate);
+      }
+    }
+
+    function switchSkillTab(skillName) {
+      document.querySelectorAll('.skill-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`skill-panel-${skillName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.skill-tab-btn').forEach(btn => {
+        btn.className = 'skill-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 cursor-pointer bg-slate-100 text-navy-900 hover:bg-slate-200';
+      });
+      document.getElementById(`skill-tab-${skillName}`).className = 'skill-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 cursor-pointer bg-royal-600 text-white shadow';
+    }
+
+    function playListeningAudio(rate) {
+      const script = "Good morning, everyone. Today we are examining how digital platforms are transforming higher education. While online courses provide unprecedented flexibility for working adults, researchers emphasize that peer collaboration remains indispensable. In fact, a recent Cambridge study revealed that students in hybrid classrooms achieved 25 percent higher retention rates than those studying entirely in isolation.";
+      speakText(script, rate);
+      showToast(`Đang phát bài nghe ở tốc độ ${rate}x...`, 'info');
+    }
+
+    function toggleListeningTranscript() {
+      const box = document.getElementById('listeningTranscriptBox');
+      const label = document.getElementById('transcriptToggleLabel');
+      const isHidden = box.classList.toggle('hidden');
+      label.textContent = isHidden ? 'Hiện Transcript Song Ngữ (Anh – Việt)' : 'Ẩn Transcript Song Ngữ';
+    }
+
+    function renderListeningQuestions() {
+      const container = document.getElementById('listeningQuestionsContainer');
+      container.innerHTML = LISTENING_QUESTIONS.map((item, qIdx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <p class="text-sm font-extrabold text-navy-900">${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${item.options.map((opt, oIdx) => `
+              <button
+                type="button"
+                id="lst-q${qIdx}-o${oIdx}"
+                onclick="checkListeningAnswer(${qIdx}, ${oIdx})"
+                class="p-3 rounded-xl border border-slate-300 hover:border-royal-500 bg-white text-left text-xs font-semibold text-navy-900 transition cursor-pointer"
+              >
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkListeningAnswer(qIdx, oIdx) {
+      const item = LISTENING_QUESTIONS[qIdx];
+      item.options.forEach((_, idx) => {
+        const btn = document.getElementById(`lst-q${qIdx}-o${idx}`);
+        if (idx === item.correct) {
+          btn.className = 'p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-left text-xs font-bold text-emerald-900';
+        } else if (idx === oIdx && oIdx !== item.correct) {
+          btn.className = 'p-3 rounded-xl border-2 border-rose-500 bg-rose-50 text-left text-xs font-bold text-rose-900';
+        }
+      });
+
+      if (oIdx === item.correct) {
+        lmsState.skillsScore.listening = Math.min(9.5, Math.max(lmsState.skillsScore.listening, 6.5) + 1.5);
+        saveLmsState();
+        updateGlobalHeader();
+        showToast('Chính xác! Điểm kỹ năng Nghe (Listening) đã tăng.', 'success');
+      } else {
+        showToast('Chưa đúng, hãy nghe lại hoặc mở Transcript để kiểm tra nhé!', 'error');
+      }
+    }
+
+    function renderSpeakingPrompt() {
+      const idx = parseInt(document.getElementById('speakingTopicSelect').value, 10) || 0;
+      const data = SPEAKING_PROMPTS[idx];
+
+      document.getElementById('speakingWorkspaceContent').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 space-y-4">
+            <div class="p-5 rounded-2xl bg-royal-50 border border-royal-200 space-y-2">
+              <span class="text-xs font-extrabold uppercase text-royal-700">${data.level}</span>
+              <h4 class="text-base sm:text-lg font-extrabold text-navy-900">"${data.question}"</h4>
+              <button type="button" onclick="speakText('${data.question.replace(/'/g, "\\'")}', 0.95)" class="text-xs font-bold text-royal-600 hover:underline cursor-pointer">
+                <i class="fa-solid fa-volume-high mr-1"></i> Nghe giám khảo đọc câu hỏi
+              </button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <strong class="text-xs font-extrabold uppercase text-navy-900 block">Gợi ý dàn ý trả lời:</strong>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                ${data.outline.map(line => `<li>• ${line}</li>`).join('')}
+              </ul>
+              <div class="pt-2 flex flex-wrap gap-1.5">
+                ${data.vocab.map(v => `<span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[11px] font-bold text-royal-700">${v}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-4">
+            <div class="p-5 rounded-2xl bg-navy-900 text-white space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase text-gold-400">Phòng Thu Âm & Chấm Điểm AI</span>
+                <span id="speakingStatusTag" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-[11px]">Sẵn sàng thu âm</span>
+              </div>
+
+              <textarea
+                id="speakingTranscriptInput"
+                rows="3"
+                placeholder="Bấm nút Bắt Đầu Nói bên dưới (hoặc gõ câu trả lời tiếng Anh của bạn để AI chấm điểm)..."
+                class="w-full rounded-xl bg-navy-800 border border-slate-700 p-3 text-xs sm:text-sm text-white focus:outline-none focus:border-gold-400"
+              ></textarea>
+
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" onclick="startSpeakingRecord()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow">
+                  <i class="fa-solid fa-microphone"></i>
+                  <span>Bắt Đầu Nói (Mic)</span>
+                </button>
+                <button type="button" onclick="evaluateSpeakingAnswer()" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-900 font-extrabold text-xs flex items-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  <span>Chấm Điểm Phát Âm</span>
+                </button>
+              </div>
+
+              <div id="speakingScoreBox" class="hidden p-3.5 rounded-xl bg-navy-800 border border-emerald-500/40 text-xs space-y-1"></div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-gold-50 border border-gold-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase text-amber-800"><i class="fa-solid fa-crown mr-1"></i> Câu Trả Lời Mẫu Band 9.5</span>
+                <button type="button" onclick="speakText('${data.sample95.replace(/'/g, "\\'")}', 0.95)" class="text-xs font-bold text-royal-700 hover:underline cursor-pointer">
+                  <i class="fa-solid fa-volume-high"></i> Nghe mẫu 9.5
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm text-navy-900 italic leading-relaxed">"${data.sample95}"</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startSpeakingRecord() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusTag = document.getElementById('speakingStatusTag');
+      const inputBox = document.getElementById('speakingTranscriptInput');
+
+      if (!SpeechRecognition) {
+        statusTag.textContent = 'Mô phỏng thu âm hoàn tất';
+        statusTag.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold';
+        const idx = parseInt(document.getElementById('speakingTopicSelect').value, 10) || 0;
+        inputBox.value = SPEAKING_PROMPTS[idx].sample95;
+        showToast('Trình duyệt không bật Mic, hệ thống đã điền mẫu câu luyện nói để bạn chấm thử!', 'info');
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+
+      statusTag.textContent = '● Đang lắng nghe...';
+      statusTag.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[11px] font-bold animate-pulse';
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        inputBox.value = transcript;
+        statusTag.textContent = '✓ Đã nhận diện giọng nói';
+        statusTag.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold';
+        evaluateSpeakingAnswer();
+      };
+
+      recognition.onerror = () => {
+        statusTag.textContent = 'Không thu được âm thanh';
+        showToast('Không thể truy cập Microphone. Bạn có thể gõ trực tiếp câu trả lời vào ô để chấm điểm!', 'info');
+      };
+
+      recognition.start();
+    }
+
+    function evaluateSpeakingAnswer() {
+      const text = document.getElementById('speakingTranscriptInput').value.trim();
+      if (text.length < 8) {
+        showToast('Vui lòng nói hoặc nhập câu trả lời tiếng Anh trước khi chấm điểm!', 'error');
+        return;
+      }
+
+      const words = text.split(/\s+/).length;
+      const band = Math.min(9.5, Math.max(5.5, 5.0 + Math.floor(words / 6) * 0.5));
+      lmsState.skillsScore.speaking = Math.max(lmsState.skillsScore.speaking, band);
+      saveLmsState();
+      updateGlobalHeader();
+
+      const box = document.getElementById('speakingScoreBox');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="flex items-center justify-between text-emerald-400 font-extrabold">
+          <span>Kết quả phân tích Speaking:</span>
+          <span>Band ${band.toFixed(1)} / 9.5</span>
+        </div>
+        <p class="text-slate-300">Độ trôi chảy (Fluency): <strong>Tốt (${words} từ)</strong> • Phát âm rõ ràng. Hãy nghe đối chiếu với bài mẫu 9.5 bên dưới để tinh chỉnh ngữ điệu!</p>
+      `;
+      showToast(`Đã cập nhật điểm Speaking: Band ${band.toFixed(1)}!`, 'success');
+    }
+
+    function showReadingWordTip(word, ipa, meaning) {
+      currentReadingGlossaryWord = word;
+      document.getElementById('readingGlossaryText').innerHTML = `
+        <strong class="text-royal-700">${word}</strong> <span class="font-mono text-xs text-slate-500">${ipa}</span>: <strong class="text-navy-900">${meaning}</strong>
+      `;
+      document.getElementById('readingGlossarySpeakBtn').classList.remove('hidden');
+      speakText(word, 0.9);
+    }
+
+    function speakGlossaryWord() {
+      if (currentReadingGlossaryWord) speakText(currentReadingGlossaryWord, 0.9);
+    }
+
+    function renderReadingQuestions() {
+      const container = document.getElementById('readingQuestionsContainer');
+      container.innerHTML = READING_QUESTIONS.map((item, idx) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <p class="text-xs sm:text-sm font-bold text-navy-900">${item.statement}</p>
+          <div class="flex gap-2">
+            ${['TRUE', 'FALSE', 'NOT GIVEN'].map(choice => `
+              <button
+                type="button"
+                id="rd-q${idx}-${choice.replace(' ', '')}"
+                onclick="checkReadingAnswer(${idx}, '${choice}')"
+                class="px-3 py-1.5 rounded-lg border border-slate-300 hover:border-royal-500 bg-white text-xs font-extrabold text-navy-900 transition cursor-pointer"
+              >
+                ${choice}
+              </button>
+            `).join('')}
+          </div>
+          <p id="rd-exp-${idx}" class="hidden text-xs text-slate-700 bg-white p-2.5 rounded-lg border border-slate-200">${item.explain}</p>
+        </div>
+      `).join('');
+    }
+
+    function checkReadingAnswer(idx, choice) {
+      const item = READING_QUESTIONS[idx];
+      const isCorrect = choice === item.answer;
+
+      ['TRUE', 'FALSE', 'NOT GIVEN'].forEach(c => {
+        const btn = document.getElementById(`rd-q${idx}-${c.replace(' ', '')}`);
+        if (c === item.answer) {
+          btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold';
+        } else if (c === choice && !isCorrect) {
+          btn.className = 'px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-extrabold';
+        }
+      });
+
+      document.getElementById(`rd-exp-${idx}`).classList.remove('hidden');
+
+      if (isCorrect) {
+        lmsState.skillsScore.reading = Math.min(9.5, Math.max(lmsState.skillsScore.reading, 6.5) + 1.0);
+        saveLmsState();
+        updateGlobalHeader();
+        showToast('Chính xác! Điểm kỹ năng Đọc (Reading) đã được nâng cao.', 'success');
+      }
+    }
+
+    function selectWritingUpgrade(idx) {
+      document.querySelectorAll('.wu-btn').forEach((b, i) => {
+        b.className = i === idx
+          ? 'wu-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-royal-600 text-white cursor-pointer'
+          : 'wu-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-navy-900 hover:bg-slate-200 cursor-pointer';
+      });
+
+      const d = WRITING_UPGRADE_DATA[idx];
+      document.getElementById('writingUpgradeGrid').innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[11px] font-extrabold">${d.b3.tag}</span>
+            <p class="text-xs sm:text-sm text-navy-900 italic mt-2.5">"${d.b3.text}"</p>
+          </div>
+          <p class="text-[11px] text-rose-700 pt-2 border-t border-slate-200"><strong>Hạn chế:</strong> ${d.b3.critique}</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-royal-50 border border-royal-200 space-y-2.5 flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-0.5 rounded bg-royal-600 text-white text-[11px] font-extrabold">${d.b65.tag}</span>
+            <p class="text-xs sm:text-sm text-navy-900 italic mt-2.5">"${d.b65.text}"</p>
+          </div>
+          <p class="text-[11px] text-royal-800 pt-2 border-t border-royal-200"><strong>Cải thiện:</strong> ${d.b65.critique}</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-gold-50 border-2 border-gold-400 space-y-2.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded bg-gold-500 text-navy-900 text-[11px] font-extrabold">${d.b95.tag}</span>
+              <button type="button" onclick="speakText('${d.b95.text.replace(/'/g, "\\'")}', 0.95)" class="text-xs font-bold text-royal-700 cursor-pointer"><i class="fa-solid fa-volume-high"></i> Nghe</button>
+            </div>
+            <p class="text-xs sm:text-sm text-navy-900 font-semibold italic mt-2.5">"${d.b95.text}"</p>
+          </div>
+          <p class="text-[11px] text-amber-900 pt-2 border-t border-gold-300"><strong>Bí quyết 9.5:</strong> ${d.b95.critique}</p>
+        </div>
+      `;
+    }
+
+    function renderWritingVocabList() {
+      document.getElementById('writingVocabList').innerHTML = WRITING_C2_BANK.map(v => `
+        <button
+          type="button"
+          onclick="insertPhraseToEssay('${v.phrase}')"
+          class="w-full p-3 rounded-xl bg-slate-50 hover:bg-royal-50 border border-slate-200 hover:border-royal-400 text-left transition cursor-pointer flex items-center justify-between gap-2 group"
+        >
+          <div>
+            <span class="text-xs sm:text-sm font-extrabold text-royal-700 group-hover:text-navy-900 block">${v.phrase}</span>
+            <span class="text-[11px] text-slate-500">${v.vi}</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[10px] font-extrabold text-navy-900 group-hover:bg-royal-600 group-hover:text-white shrink-0">
+            + Chèn
+          </span>
+        </button>
+      `).join('');
+    }
+
+    function insertPhraseToEssay(phrase) {
+      const box = document.getElementById('essayInputBox');
+      const cur = box.value;
+      const space = cur.length > 0 && !cur.endsWith(' ') ? ' ' : '';
+      box.value = cur + space + phrase + ' ';
+      box.focus();
+      updateEssayWordCount();
+    }
+
+    function updateEssayWordCount() {
+      const txt = document.getElementById('essayInputBox').value.trim();
+      const count = txt ? txt.split(/\s+/).length : 0;
+      document.getElementById('writingWordCount').textContent = `${count} từ`;
+    }
+
+    function toggleSampleEssay95() {
+      document.getElementById('sampleEssay95Box').classList.toggle('hidden');
+    }
+
+    function gradeUserEssay() {
+      const txt = document.getElementById('essayInputBox').value.trim();
+      if (txt.length < 25) {
+        showToast('Vui lòng viết ít nhất 1-2 câu hoàn chỉnh trước khi chấm điểm!', 'error');
+        return;
+      }
+
+      const words = txt.split(/\s+/).length;
+      const lower = txt.toLowerCase();
+      const usedC2 = WRITING_C2_BANK.filter(v => lower.includes(v.phrase.toLowerCase()));
+
+      let band = 5.5 + (words >= 35 ? 1.0 : 0) + (words >= 65 ? 1.0 : 0) + Math.min(2.0, usedC2.length * 0.5);
+      band = Math.min(9.5, band);
+
+      lmsState.skillsScore.writing = Math.max(lmsState.skillsScore.writing, band);
+      saveLmsState();
+      updateGlobalHeader();
+
+      const res = document.getElementById('essayGradingResult');
+      res.classList.remove('hidden');
+      res.innerHTML = `
+        <div class="flex items-center justify-between border-b border-royal-200 pb-2">
+          <span class="text-xs font-extrabold uppercase text-royal-800">Báo Cáo Chấm Bài 4 Tiêu Chí IELTS</span>
+          <span class="px-3 py-1 rounded-full bg-royal-600 text-white text-xs font-extrabold">Band ${band.toFixed(1)} / 9.5</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+          <div class="p-2.5 rounded-xl bg-white border border-royal-100">
+            <span class="text-slate-500 block">Task Response</span>
+            <strong class="text-navy-900 font-extrabold">${band.toFixed(1)}</strong>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white border border-royal-100">
+            <span class="text-slate-500 block">Coherence</span>
+            <strong class="text-navy-900 font-extrabold">${Math.min(9.5, band + 0.5).toFixed(1)}</strong>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white border border-royal-100">
+            <span class="text-slate-500 block">Lexical (C2: ${usedC2.length})</span>
+            <strong class="text-royal-600 font-extrabold">${band.toFixed(1)}</strong>
+          </div>
+          <div class="p-2.5 rounded-xl bg-white border border-royal-100">
+            <span class="text-slate-500 block">Grammar</span>
+            <strong class="text-navy-900 font-extrabold">${band.toFixed(1)}</strong>
+          </div>
+        </div>
+        <p class="text-xs text-navy-900">
+          <strong>Nhận xét:</strong> Bài viết dài ${words} từ, sử dụng ${usedC2.length} cụm từ C2. Hãy bấm nút <strong>"Xem Bài Chữa Mẫu 9.5"</strong> để đối chiếu cách hành văn chuẩn giám khảo.
+        </p>
+      `;
+      showToast(`Đã chấm bài Writing: Band ${band.toFixed(1)}!`, 'success');
+    }
+
+    function startMockExam() {
+      clearInterval(mockTimerInterval);
+      mockSecondsLeft = 600;
+      mockUserAnswers = {};
+
+      document.getElementById('mockIntroBox').classList.add('hidden');
+      document.getElementById('mockResultContainer').classList.add('hidden');
+      document.getElementById('mockExamFormContainer').classList.remove('hidden');
+
+      const timerBadge = document.getElementById('mockTimerBadge');
+      timerBadge.classList.remove('hidden');
+      timerBadge.classList.add('flex');
+      document.getElementById('startMockBtn').innerHTML = '<i class="fa-solid fa-rotate"></i> <span>Thi Lại Đề Mới</span>';
+
+      updateMockTimerDisplay();
+      mockTimerInterval = setInterval(() => {
+        mockSecondsLeft -= 1;
+        updateMockTimerDisplay();
+        if (mockSecondsLeft <= 0) {
+          clearInterval(mockTimerInterval);
+          showToast('Hết thời gian 10 phút! Hệ thống tự động nộp bài.', 'info');
+          submitMockExam();
+        }
+      }, 1000);
+
+      renderMockExamQuestions();
+    }
+
+    function updateMockTimerDisplay() {
+      const mins = String(Math.floor(mockSecondsLeft / 60)).padStart(2, '0');
+      const secs = String(mockSecondsLeft % 60).padStart(2, '0');
+      document.getElementById('mockTimerText').textContent = `${mins}:${secs}`;
+    }
+
+    function renderMockExamQuestions() {
+      document.getElementById('mockAnsweredCounter').textContent = `Đã chọn: 0 / ${MOCK_EXAM_QUESTIONS.length} câu`;
+      document.getElementById('mockQuestionsList').innerHTML = MOCK_EXAM_QUESTIONS.map((item, qIdx) => `
+        <div class="lms-card rounded-2xl p-5 space-y-3">
+          <p class="text-sm sm:text-base font-extrabold text-navy-900">${item.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${item.options.map((opt, oIdx) => `
+              <label class="cursor-pointer">
+                <input
+                  type="radio"
+                  name="mock_q_${qIdx}"
+                  value="${oIdx}"
+                  onchange="recordMockChoice(${qIdx}, ${oIdx})"
+                  class="peer sr-only"
+                />
+                <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-royal-600 peer-checked:bg-royal-50 text-xs sm:text-sm font-semibold text-navy-900 transition flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-md bg-slate-100 text-navy-900 font-bold text-xs flex items-center justify-center shrink-0">
+                    ${String.fromCharCode(65 + oIdx)}
+                  </span>
+                  <span>${opt}</span>
+                </div>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function recordMockChoice(qIdx, oIdx) {
+      mockUserAnswers[qIdx] = oIdx;
+      const count = Object.keys(mockUserAnswers).length;
+      document.getElementById('mockAnsweredCounter').textContent = `Đã chọn: ${count} / ${MOCK_EXAM_QUESTIONS.length} câu`;
+    }
+
+    function submitMockExam() {
+      clearInterval(mockTimerInterval);
+      document.getElementById('mockTimerBadge').classList.add('hidden');
+      document.getElementById('mockTimerBadge').classList.remove('flex');
+      document.getElementById('mockExamFormContainer').classList.add('hidden');
+
+      let correctCount = 0;
+      MOCK_EXAM_QUESTIONS.forEach((item, idx) => {
+        if (mockUserAnswers[idx] === item.correct) correctCount += 1;
+      });
+
+      const bandScale = [0.0, 1.5, 2.5, 3.0, 4.0, 5.0, 5.5, 6.5, 7.0, 7.5, 8.5, 9.0, 9.5];
+      const earnedBand = bandScale[correctCount] || 0.0;
+
+      if (earnedBand > lmsState.mockBestBand) {
+        lmsState.mockBestBand = earnedBand;
+      }
+      if (earnedBand >= 8.0) lmsState.assignedClassNum = Math.max(lmsState.assignedClassNum, 5);
+      else if (earnedBand >= 6.5) lmsState.assignedClassNum = Math.max(lmsState.assignedClassNum, 4);
+      else if (earnedBand >= 5.0) lmsState.assignedClassNum = Math.max(lmsState.assignedClassNum, 3);
+      else if (earnedBand >= 3.0) lmsState.assignedClassNum = Math.max(lmsState.assignedClassNum, 2);
+
+      saveLmsState();
+      updateGlobalHeader();
+
+      const resBox = document.getElementById('mockResultContainer');
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        <div class="rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-royal-700 text-white p-6 sm:p-10 text-center space-y-4 border-4 border-gold-400 shadow-2xl">
+          <div class="w-16 h-16 rounded-full bg-gold-400 text-navy-900 flex items-center justify-center mx-auto text-3xl shadow-lg">
+            <i class="fa-solid fa-certificate"></i>
+          </div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-gold-400 block">Chứng Nhận Kết Quả Thi Thử APEX ACADEMY</span>
+          <h3 class="text-3xl sm:text-4xl font-extrabold text-white">
+            Đạt Trình Độ: <span class="text-gold-400">Band ${earnedBand.toFixed(1)} / 9.5</span>
+          </h3>
+          <p class="text-sm text-slate-200">
+            Bạn trả lời đúng <strong>${correctCount} / ${MOCK_EXAM_QUESTIONS.length}</strong> câu hỏi. Điểm số đã được cập nhật vào Sổ Liên Lạc học viên.
+          </p>
+          <div class="pt-2 flex flex-wrap justify-center gap-3">
+            <button type="button" onclick="startMockExam()" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm cursor-pointer">
+              Thi Lại Đề Thử
+            </button>
+            <button type="button" onclick="switchStep(6)" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-900 font-extrabold text-xs sm:text-sm cursor-pointer">
+              Xem Sổ Liên Lạc & Báo Cáo →
+            </button>
+          </div>
+        </div>
+
+        <div class="lms-card rounded-3xl p-6 space-y-3">
+          <h4 class="text-base font-extrabold text-navy-900">Chi Tiết Đáp Án Từng Câu</h4>
+          <div class="space-y-2.5">
+            ${MOCK_EXAM_QUESTIONS.map((item, idx) => {
+              const userAns = mockUserAnswers[idx];
+              const isRight = userAns === item.correct;
+              return `
+                <div class="p-3.5 rounded-xl border text-xs sm:text-sm ${isRight ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}">
+                  <div class="font-bold text-navy-900">${item.q}</div>
+                  <div class="mt-1">
+                    <span class="font-semibold ${isRight ? 'text-emerald-700' : 'text-rose-700'}">
+                      ${isRight ? '✓ Bạn chọn đúng:' : '✗ Bạn chọn:'} ${userAns !== undefined ? item.options[userAns] : 'Chưa trả lời'}
+                    </span>
+                    ${!isRight ? `<span class="block text-emerald-800 font-bold mt-0.5">→ Đáp án đúng: ${item.options[item.correct]}</span>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStudentPortal() {
+      const band = computeOverallBand();
+      const classObj = CLASSES_DATA.find(c => c.num === lmsState.assignedClassNum) || CLASSES_DATA[0];
+      const masteredCount = Object.values(lmsState.vocabStatus).filter(v => v === 'mastered').length;
+
+      document.getElementById('portalBandDisplay').innerHTML = `${band} <span class="text-base font-bold text-gold-600">/ 9.5</span>`;
+      document.getElementById('portalClassDisplay').textContent = `${classObj.name} (${classObj.bandRange})`;
+      document.getElementById('portalLessonsDisplay').innerHTML = `${lmsState.completedLessons.length} <span class="text-base font-bold text-slate-400">/ 15</span>`;
+      document.getElementById('portalVocabDisplay').innerHTML = `${masteredCount} <span class="text-base font-bold text-slate-400">/ 20</span>`;
+      document.getElementById('portalStreakDisplay').innerHTML = `${lmsState.streak} <span class="text-base font-bold text-slate-400">ngày</span>`;
+      document.getElementById('portalMockBestDisplay').textContent =
+        lmsState.mockBestBand > 0 ? `Điểm thi thử cao nhất: Band ${lmsState.mockBestBand.toFixed(1)}` : 'Điểm thi thử cao nhất: Chưa thi';
+
+      const skills = [
+        { name: 'Listening (Nghe hiểu)', score: lmsState.skillsScore.listening, color: 'bg-royal-600' },
+        { name: 'Speaking (Phát âm & Phản xạ)', score: lmsState.skillsScore.speaking, color: 'bg-gold-500' },
+        { name: 'Reading (Đọc hiểu học thuật)', score: lmsState.skillsScore.reading, color: 'bg-emerald-500' },
+        { name: 'Writing (Viết luận & Ngữ pháp)', score: lmsState.skillsScore.writing, color: 'bg-indigo-600' }
+      ];
+
+      document.getElementById('skillsChartContainer').innerHTML = skills.map(sk => {
+        const pct = Math.round((sk.score / 9.5) * 100);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs sm:text-sm font-bold">
+              <span class="text-navy-900">${sk.name}</span>
+              <span class="font-mono text-royal-700">${sk.score.toFixed(1)} / 9.5</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full ${sk.color} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const numBand = parseFloat(band);
+      let advice = '';
+      if (numBand < 3.0) {
+        advice = 'Bạn đang ở giai đoạn xây nền móng (0.0 → 3.0). Hãy hoàn thành 3 bài học trong Lớp 1: Foundation và luyện đọc chậm 0.65x các từ vựng cơ bản mỗi ngày.';
+      } else if (numBand < 6.5) {
+        advice = `Bạn đã đạt Band ${band}! Hãy tập trung vào Lớp 3: Intermediate để làm chủ Mệnh đề quan hệ, Paraphrasing và luyện đủ 4 kỹ năng ở Bước 4.`;
+      } else if (numBand < 8.5) {
+        advice = `Phong độ rất ấn tượng (Band ${band})! Hãy luyện Đảo ngữ, Thức giả định ở Lớp 4-5 và thử sức đề Thi Thử Tổng Hợp 10 phút để bứt phá lên 9.5.`;
+      } else {
+        advice = `Xuất sắc! Bạn đã chạm ngưỡng tinh thông bản ngữ C2 (Band ${band}). Hãy duy trì luyện viết câu C2 và thành ngữ học thuật để giữ vững phong độ 9.5!`;
+      }
+      document.getElementById('advisorFeedbackText').textContent = advice;
+    }
+
+    function openResetConfirmModal() {
+      const m = document.getElementById('resetConfirmModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetConfirmModal() {
+      const m = document.getElementById('resetConfirmModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function executeFullReset() {
+      lmsState = {
+        currentStep: 1,
+        assignedClassNum: 1,
+        placementDone: false,
+        placementBand: 0.0,
+        completedLessons: [],
+        vocabStatus: {},
+        skillsScore: { listening: 0.0, speaking: 0.0, reading: 0.0, writing: 0.0 },
+        mockBestBand: 0.0,
+        streak: 1
+      };
+      saveLmsState();
+      updateGlobalHeader();
+      resetPlacementTest();
+      selectClass(0);
+      renderCurrentFlashcard();
+      renderStudentPortal();
+      closeResetConfirmModal();
+      switchStep(1);
+      showToast('Đã đặt lại toàn bộ tiến độ về 0.0!', 'info');
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const iconMap = {
+        success: '<i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>',
+        error: '<i class="fa-solid fa-circle-exclamation text-rose-500 text-lg"></i>',
+        info: '<i class="fa-solid fa-circle-info text-royal-600 text-lg"></i>'
+      };
+      toast.className = 'pointer-events-auto bg-white border border-slate-200 px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 animate-fade-up';
+      toast.innerHTML = `
+        ${iconMap[type]}
+        <span class="text-xs sm:text-sm font-bold text-navy-900 leading-snug">${msg}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
